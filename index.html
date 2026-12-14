@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transfer pickups guide</title><style>*{box-sizing:border-box}
+body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI",Inter,sans-serif;color:#242424;background:#1d1d1f}
+.layer{position:absolute;inset:0;opacity:0}
+.card{background:#B31B1B;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 160px}
+.card img{width:110px;height:110px;margin-bottom:40px}
+.card h1{font-size:76px;margin:0 0 20px;font-weight:800}
+.card p{font-size:36px;margin:0;opacity:.92;line-height:1.35;max-width:1450px}
+.card ul{font-size:33px;line-height:1.5;margin:10px 0 0;padding-left:40px;max-width:1560px}
+/* desk */
+#desk{background:#F7F7F7}
+.bar{height:58px;background:#A52A24;display:flex;align-items:flex-end;padding:0 18px;gap:4px}
+.brand{align-self:center;display:flex;align-items:center;gap:10px;color:#fff;margin-right:40px}
+.brand img{width:34px;height:34px}.brand b{font-size:20px}.brand i{width:1px;height:24px;background:rgba(255,255,255,.5)}.brand span{font-size:18px;font-weight:700}
+.tab{height:46px;padding:0 26px;display:flex;align-items:center;color:#fff;font-size:18px;font-weight:600;border-radius:8px 8px 0 0}
+.tab.on{background:#F7F7F7;color:#B31B1B;font-weight:800}
+.barr{margin-left:auto;align-self:center;display:flex;gap:7px;align-items:center}
+.barr .up{color:#fff;font-size:14px;margin-right:10px}
+.ob{height:36px;padding:0 18px;border:1px solid rgba(255,255,255,.65);border-radius:4px;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:center}
+.hdr{display:flex;gap:9px;padding:10px 14px 8px}
+.ttl{width:210px}.ttl h2{margin:4px 0 0;font-size:31px;font-weight:800}.ttl .d{font-size:15px;color:#595959;margin-top:4px}.ttl b{display:block;font-size:14.5px;margin-top:5px}
+.tile{flex:1;background:#fff;border:1px solid #E3E3E3;padding:8px 12px;height:86px;position:relative}
+.tile .c{font-size:15px;font-weight:800;display:flex;justify-content:space-between}
+.tile .v{font-size:17px;font-weight:800;margin:5px 0 0 -4px;padding:2px 6px;display:flex;justify-content:space-between}
+.tile .v small{font-size:13px;font-weight:600}
+.tile .n{font-size:12.5px;color:#444;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .big{font-size:27px;font-weight:800;margin-top:1px}
+.g{background:#E3F4DF;color:#1E6B1E}.y{background:#FCF3CF;color:#7A5A00}.r{background:#F9E1E1;color:#A4262C}
+.flt{display:flex;align-items:center;gap:6px;padding:2px 14px 9px}
+.flt .lab{font-size:15px;margin-right:2px}
+.chip{height:36px;padding:0 13px;border-radius:18px;border:1px solid #C7C7C7;background:#fff;font-size:14.5px;font-weight:600;display:flex;align-items:center;white-space:nowrap}
+.chip.on{background:#E6F0F5;border-color:#006699;color:#006699}
+.chip.sp{margin-left:14px}
+.showing{margin-left:auto;font-size:14px;color:#595959}
+.tbl{margin:0 8px;background:#fff;position:relative;overflow:hidden;height:820px}
+.grid{display:grid;grid-template-columns:11fr 5fr 8fr 7fr 6fr 11fr 7fr 5fr 7fr 11fr 10fr 5fr 7fr 120px;column-gap:8px;padding:0 10px}
+.th{height:38px;align-items:center;font-size:16px;font-weight:600;border-bottom:2px solid #B31B1B}
+.row{height:58px;overflow:hidden;font-size:14.5px;line-height:18px;border-bottom:1px solid rgba(0,0,0,.12);position:relative}
+.row>div{padding-top:6px;position:relative;height:100%;overflow:hidden}
+.nm{font-weight:700;font-size:15.5px}
+.mrn{color:#006699;text-decoration:underline}
+.tags{position:absolute;left:0;bottom:5px;display:flex;gap:4px}
+.tg{color:#fff;font-size:11px;font-weight:700;padding:0 6px;line-height:15px}
+.tg.w{background:#0F6CBD}.tg.rd{background:#C41E1E}
+.wt{display:block;color:#B3261E;font-weight:700;font-size:13px;margin-top:1px}
+.rc{display:block;color:#465060;font-weight:700;font-size:13px;margin-top:1px}
+.stc{margin:0 -4px;padding:6px 6px 0 6px!important}
+.plan{position:absolute;right:4px;top:5px;background:#00707A;color:#fff;font-size:11px;font-weight:800;padding:0 6px;line-height:16px}
+.svc{display:inline;padding:0 3px;line-height:18px}
+.acu{display:inline-block;color:#fff;font-size:11px;font-weight:800;width:86px;text-align:center;line-height:17px}
+.acu.b{position:absolute;left:0;bottom:6px}
+.xbar{height:4px;background:#000}.rbar{height:4px;background:#465060}
+/* dialog */
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.dlg{position:absolute;left:520px;top:100px;width:880px;height:860px;background:#fff;border:1px solid #E3E3E3;padding:26px 30px}
+.dlg h3{margin:0;font-size:30px;font-weight:800}.dlg .sub{font-size:18px;color:#616161;margin-top:6px}
+.cap2{font-size:18px;font-weight:800;margin-top:22px}
+.resp{margin-top:8px;height:300px;overflow:hidden}
+.ent{padding:12px 14px;margin-bottom:8px;border-bottom:1px solid #E3E3E3}
+.ent .s{font-size:19px;font-weight:800}.ent .t{font-size:17px;margin-top:6px;white-space:pre-line;line-height:24px}
+.ent.y{background:#DFF6DD}.ent.y .s{color:#0E5C0E}.ent.q{background:#FFE4C4}.ent.q .s{color:#8A4B00}
+.none{font-size:18px;color:#616161;padding:10px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.btn{height:42px;border-radius:4px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;border:1px solid #C7C7C7;background:#fff;padding:0 10px;white-space:nowrap}
+.btn.p{background:#006699;color:#fff;border-color:#006699}
+.two .btn{height:52px;font-size:18px;border-radius:7px}
+.sel{background:#006699!important;color:#fff!important;border-color:#006699!important}
+.yes{background:#DFF6DD!important;color:#0E5C0E!important;border-color:#0E5C0E!important}
+.no{background:#FFE4C4!important;color:#8A4B00!important;border-color:#8A4B00!important}
+.ta{margin-top:10px;height:96px;border:1px solid #C7C7C7;padding:10px 12px;font-size:18px}
+.ta.ph{color:#8a8a8a}.ta.focus{border:2px solid #006699}
+.foot{position:absolute;left:30px;right:30px;bottom:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foot .btn{height:56px;font-size:20px;border-radius:7px}
+.toast{position:absolute;left:0;right:0;top:0;height:56px;background:#107C10;color:#fff;font-size:20px;font-weight:600;display:flex;align-items:center;padding-left:30px}
+/* captions + pointer */
+.capbar{position:absolute;left:0;right:0;bottom:0;padding:20px 80px 24px;background:rgba(20,20,20,.9);color:#fff;font-size:33px;line-height:1.3;font-weight:600;min-height:112px;display:flex;align-items:center;z-index:40}
+.capbar b{color:#FFD27A}
+.stepn{display:inline-flex;min-width:52px;height:52px;border-radius:26px;background:#B31B1B;align-items:center;justify-content:center;font-weight:800;margin-right:22px;flex-shrink:0}
+.hl{position:absolute;border:4px solid #F8981D;border-radius:8px;pointer-events:none;z-index:30}
+#cur{position:absolute;left:0;top:0;width:34px;height:34px;z-index:50}
+.rip{position:absolute;border-radius:50%;border:4px solid #F8981D;z-index:49}
+.tap{position:absolute;border-radius:50%;background:rgba(248,152,29,.45);border:3px solid #F8981D;z-index:49}
+/* phone */
+#phone{background:linear-gradient(#2a2a2e,#1d1d1f)}
+.pframe{position:absolute;left:200px;top:36px;width:500px;height:1008px;border-radius:66px;background:#111;padding:18px}
+.pscr{position:relative;width:464px;height:972px;border-radius:50px;overflow:hidden;background:#fff}
+.pnotch{height:40px;background:#000}
+.pbar{background:#A52A24;padding:0 8px}
+.pr1{height:44px;display:flex;align-items:center;gap:7px;padding:0 6px;color:#fff}
+.pr1 img{width:26px;height:26px}.pr1 b{font-size:15px}.pr1 i{width:1px;height:16px;background:rgba(255,255,255,.5)}.pr1 span{font-size:13px;font-weight:700;flex:1}
+.pfb{height:26px;padding:0 9px;border:1px solid rgba(255,255,255,.6);border-radius:4px;font-size:12px;font-weight:600;display:flex;align-items:center}
+.ptabs{display:flex;gap:3px;align-items:flex-end}
+.ptab{flex:1;height:36px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600;border-radius:6px 6px 0 0}
+.ptab.on{background:#F7F7F7;color:#B31B1B;font-weight:800}
+.phd{background:#F7F7F7;padding:8px 10px 6px}
+.phd .top{display:flex;justify-content:space-between;align-items:flex-start}
+.phd h4{margin:0;font-size:22px;font-weight:800}.phd .u{font-size:11.5px;color:#595959}
+.phd .ct{text-align:right;font-size:13px}.ptag{display:inline-block;background:#B31B1B;color:#fff;font-size:11px;font-weight:800;padding:1px 8px;margin-top:3px}
+.ptiles{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
+.pt{border:2px solid #ccc;background:#fff;height:46px;padding:2px 4px;font-size:10.5px;text-align:center;position:relative}
+.pt b{display:block;font-size:13px;margin-top:3px}
+.pt em{position:absolute;right:4px;top:2px;font-style:normal;font-weight:700}
+.psrch{margin-top:6px;height:34px;border:1px solid #C7C7C7;border-radius:4px;background:#fff;font-size:13px;color:#8a8a8a;padding:8px 9px}
+.pchips{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:6px}
+.pchip{height:30px;border:1px solid #C7C7C7;border-radius:4px;background:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.pchip.on{background:#2E6596;color:#fff;border-color:#2E6596}
+.plist{border-top:1px solid #ddd}
+.pcard{position:relative;height:84px;overflow:hidden;border-bottom:1px solid rgba(0,0,0,.15);padding:6px 10px 0 16px;font-size:12.5px}
+.pcard .st{position:absolute;left:0;top:0;bottom:0;width:5px}
+.pl{display:flex;justify-content:space-between;align-items:center;height:24px;gap:6px}
+.pl .a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
+.pl .b{white-space:nowrap;font-weight:600;font-size:12.5px;display:flex;align-items:center;gap:5px}
+.pl.pl3{color:#616161;font-size:12px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:6px;flex-shrink:0}
+.ptg{font-size:10px;font-weight:800;color:#fff;padding:0 5px;line-height:15px}
+.ptx{display:inline-block;width:76px;background:#4B7F2A;color:#fff;font-size:10.5px;font-weight:700;text-align:center;line-height:16px}
+.psheet{position:absolute;left:10px;right:10px;top:60px;bottom:20px;background:#fff;border:1px solid #E3E3E3;padding:12px 16px}
+.psheet h5{margin:0;font-size:18px;font-weight:800}.psheet .sub{font-size:13px;color:#616161;margin-top:4px}
+.psheet .cap2{font-size:13px;margin-top:12px}.psheet .resp{height:220px}
+.psheet .ent .s{font-size:14px}.psheet .ent .t{font-size:13px;line-height:18px}
+.psheet .two .btn{height:40px;font-size:13px}.psheet .ta{height:70px;font-size:14px}
+.psheet .foot{left:16px;right:16px;bottom:16px}.psheet .foot .btn{height:44px;font-size:16px}
+.ptoast{position:absolute;left:0;right:0;top:40px;height:44px;background:#107C10;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;padding-left:16px}
+.side{position:absolute;left:800px;top:0;bottom:0;right:90px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.side .k{font-size:26px;color:#FFB3B3;font-weight:800;letter-spacing:1px;margin-bottom:18px}
+.side .m{font-size:44px;font-weight:700;line-height:1.3}.side .m b{color:#FFD27A}
+
+html,body{width:auto;height:auto;overflow:auto;background:#F3F2F1;margin:0}
+body{font-family:"Segoe UI",-apple-system,Inter,Arial,sans-serif;color:#242424}
+.gd-top{background:#A52A24;color:#fff;display:flex;align-items:center;gap:14px;padding:10px 22px}
+.gd-top img{width:34px;height:34px}.gd-top h1{font-size:20px;margin:0;font-weight:700}
+.gd-top .sp{flex:1}
+.gd-mode{display:flex;background:rgba(0,0,0,.18);border-radius:8px;padding:3px}
+.gd-mode button{border:0;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:6px;cursor:pointer}
+.gd-mode button.on{background:#fff;color:#A52A24}
+.gd-wrap{max-width:1500px;margin:0 auto;padding:16px 20px 40px}
+.gd-vp{position:relative;overflow:hidden;background:#1d1d1f;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.15);margin:0 auto}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+#stage .side{display:none}
+#stage .hl{transition:all .3s;animation:gdpulse 1.6s ease-in-out infinite}
+@keyframes gdpulse{0%,100%{box-shadow:0 0 0 0 rgba(248,152,29,.55)}50%{box-shadow:0 0 0 10px rgba(248,152,29,0)}}
+.gd-panel{display:flex;gap:24px;align-items:flex-start;background:#fff;border-radius:10px;margin:14px auto 0;padding:18px 22px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.gd-txt{flex:1;min-width:0}
+.gd-ch{font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#A52A24}
+.gd-txt h2{font-size:22px;margin:3px 0 8px}
+.gd-txt p,.gd-txt li{font-size:16.5px;line-height:1.5;margin:0 0 6px}
+.gd-txt ul{margin:4px 0 0;padding-left:22px}
+.gd-txt b{color:#111}
+.gd-nav{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:210px}
+.gd-btns{display:flex;gap:8px}
+.gd-btn{border:1px solid #c8c8c8;background:#fff;font:inherit;font-size:15px;font-weight:600;padding:9px 20px;border-radius:7px;cursor:pointer}
+.gd-btn.p{background:#2F6496;border-color:#2F6496;color:#fff}
+.gd-btn:disabled{opacity:.35;cursor:default}
+.gd-cnt{font-size:13px;color:#666}
+.gd-dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:220px}
+.gd-dots i{width:7px;height:7px;border-radius:50%;background:#d0d0d0;cursor:pointer}.gd-dots i.on{background:#A52A24}
+.gd-idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.gd-card{background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.gd-card h3{font-size:14.5px;margin:0 0 6px;color:#A52A24;cursor:pointer}
+.gd-card a{display:block;font-size:14px;color:#2F6496;text-decoration:none;padding:3px 6px;margin:0 -6px;border-radius:5px;cursor:pointer}
+.gd-card a:hover{background:#EEF3F8}.gd-card a.on{background:#FDF1E3;color:#8A4B00;font-weight:600}
+.gd-hint{font-size:13.5px;color:#555;margin:0 0 10px;text-align:center}
+#gdDots{position:absolute;inset:0;pointer-events:none}
+.gd-hs{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#F8981D;color:#fff;border:2px solid #fff;font:700 13px/20px "Segoe UI",Inter,sans-serif;text-align:center;cursor:pointer;pointer-events:auto;box-shadow:0 1px 4px rgba(0,0,0,.35);animation:gdhs 2s ease-in-out infinite}
+.gd-hs:hover,.gd-hs.on{background:#A52A24;animation:none;transform:scale(1.15)}
+@keyframes gdhs{0%,100%{box-shadow:0 0 0 0 rgba(248,152,29,.6)}50%{box-shadow:0 0 0 7px rgba(248,152,29,0)}}
+.gd-pop{position:absolute;z-index:5;width:330px;background:#fff;border-radius:9px;box-shadow:0 6px 24px rgba(0,0,0,.3);padding:14px 16px 12px;font-size:15px;line-height:1.45;pointer-events:auto}
+.gd-pop h4{margin:0 0 5px;font-size:16.5px}.gd-pop p{margin:0 0 8px}
+.gd-pop .x{position:absolute;right:8px;top:5px;border:0;background:none;font-size:20px;cursor:pointer;color:#777}
+.gd-pop .go{font-size:13.5px;color:#2F6496;cursor:pointer;font-weight:600}
+@media (max-width:800px){.gd-panel{flex-direction:column}.gd-nav{width:100%}}
+</style></head><body>
+<div class="gd-top"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNTcuOCAzNTguNyIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij4KICA8cGF0aCBkPSJNMTc4LjksMEM4MC4xLDAsMCw4MC4yLDAsMTc4LjlzODAuMSwxNzkuOCwxNzguOSwxNzkuOCwxNzguOS04MS4yLDE3OC45LTE3OS44UzI3Ny43LDAsMTc4LjksMFpNMTc4LjksMzM4LjRjLTg4LDAtMTU5LjQtNzEuNC0xNTkuNC0xNTkuNFM5MSwxOS42LDE3OC45LDE5LjZzMTU5LjMsNzEuMiwxNTkuNCwxNTkuNGMwLDg4LTcxLjQsMTU5LjQtMTU5LjQsMTU5LjRaIiBzdHlsZT0iZmlsbDogI2ZmZjsiLz4KICA8cGF0aCBkPSJNNzAuNSwyMDkuMWMwLDgxLjIsMTAxLjUsMTI1LjIsMTA1LjUsMTI3LjFsMi45LDEsMy4xLTEuOWM0LjktMS44LDEwNS41LTQ2LjksMTA1LjUtMTI0LjFWNjQuNkg3MC41djE0NC41Wk04Ni4xLDIwOS4ydi00My45aDg3Ljh2MTEuM2MtMi4yLS41LTctMS42LTEyLjQtLjgtMi45LDAtNS45LDEtOC44LDEtNSwwLTguOCwxLTEyLjgsMWgtMjIuNXY5OC44aDE5LjVjNy43LDAsMTIuNy0xLDE3LjYtMSw0LjctMSw4LjctMSwxNC42LTEsMSwwLDEuOS45LDIuOSwxLjkuNC41LDEsMS4zLDEuOSwyLjF2NDAuMWMtMjQuMS0xMi41LTg3LjgtNTAuOS04Ny44LTEwOS41Wk0xNzMuOSwyNjQuNWMtMS40LS40LTMuMS0uNy00LjgtLjctNi44LDAtMTAuNywwLTE1LjQsMS00LjgsMC05LjcsMS0xNi42LDFoLTYuOXYtNzYuMWgxMC44YzMuNywwLDguNywwLDEzLjYtMSwyLjksMCw1LjktMSw4LjgtMSw1LTEsOS45LDAsOS45LDAsLjIuMS40LjIuNi4zdjc2LjVoMFpNMTg1LjYsMTg4LjJjLjMtLjIuOC0uNSwxLjMtLjUsMCwwLDUtMSw5LjksMCwyLjksMCw1LjksMSw4LjgsMSw0LjgsMCw5LjcsMSwxMy42LDFoMTAuOHY3Ni4xaC02LjljLTYuNywwLTExLjctMS0xNi42LTEtNS0xLTkuOS0xLTE1LjgtMS0xLjksMC0zLjYuMy01LjEuOHYtNzYuNFpNMTg1LjYsMTg4LjF2LS41bC40LjFjLS4yLjItLjMuMy0uNC40Wk0xODUuNiwzMTguN3YtNDAuNWMuOC0uNSwxLjYtMS4xLDIuNS0xLjdxMS0xLjksMi45LTEuOWM1LjgsMCw5LjcsMSwxNC42LDFzOS44LDEsMTcuNiwxaDE5LjR2LTk4LjhoLTIyLjVjLTQsMC03LjksMC0xMi44LTEtMi45LDAtNS45LTEtOC44LTEtNS40LDAtMTEsLjctMTIuOS45di0xMS40aDg4LjF2NDYuOGMwLDU1LjEtNjQuNiw5NC4xLTg4LjEsMTA2LjZaTTI3My43LDE1Mi41SDg2LjF2LTcyLjRoMTg3LjZ2NzIuNFoiIHN0eWxlPSJmaWxsOiAjZmZmOyIvPgogIDxwYXRoIGQ9Ik0xMTIuNiwxMzYuOGM2LjgsNC45LDE4LjYsMTEuOCwxOC42LDExLjhsMS45LDEsMi45LTFjLjksMCwxMS43LTYuOSwxOS41LTExLjgsNS45LTQsOC44LTcuOSw4LjgtMTIuOHYtNDFoLTYxLjZ2NDFjMS4xLDQsNCw4LjgsOS45LDEyLjhaTTE0OC43LDEyOC45Yy00LjgsMy0xMi42LDgtMTYuNiw5LjktNC0yLjEtMTAuOS03LTE1LjgtOS45LTMtMS45LTQuOS00LjktNC45LTUuOXYtMTIuNWg0Mi4ydjEzLjVjMCwyLTMsMy45LTQuOSw0LjlaTTExMS41LDkxLjh2MWg0Mi4xdjguOWgtNDIuMmMwLTMuMywwLTYuNy4xLTkuOWgwWiIgc3R5bGU9ImZpbGw6ICNmZmY7Ii8+CiAgPHBhdGggZD0iTTIwOC4yLDEzNi44YzYuOCw0LjksMTguNiwxMS44LDE4LjYsMTEuOGwxLjksMSwyLjktMWMuOSwwLDExLjctNi45LDE5LjUtMTEuOCw1LjktNCw4LjgtNy45LDguOC0xMi44di00MWgtNjEuNnY0MWMxLjEsNCw0LDguOCw5LjksMTIuOFpNMjQ0LjYsMTI4LjljLTQuOSwzLTEyLjYsOC0xNi42LDkuOS00LjEtMi4xLTEwLjktNy0xNS44LTkuOS0zLTEuOS00LjktNC45LTQuOS01Ljl2LTEuOGwyMC41LTE0LjYsMjEuNywxNC4xdjMuM2MwLDItMywzLjktNC45LDQuOVpNMjA3LjUsOTEuOHYxaDQydjE3LjdsLTIxLjctMTQuNy0yMC41LDE0LjR2LTE4LjRoLjJaIiBzdHlsZT0iZmlsbDogI2ZmZjsiLz4KICA8cmVjdCB4PSIxMzYuOCIgeT0iMjAwLjMiIHdpZHRoPSIyNS40IiBoZWlnaHQ9IjguOCIgc3R5bGU9ImZpbGw6ICNmZmY7Ii8+CiAgPHJlY3QgeD0iMTM2LjgiIHk9IjIyMC44IiB3aWR0aD0iMjUuNCIgaGVpZ2h0PSI4LjgiIHN0eWxlPSJmaWxsOiAjZmZmOyIvPgogIDxyZWN0IHg9IjEzNi44IiB5PSIyNDEuNSIgd2lkdGg9IjI1LjQiIGhlaWdodD0iOC44IiBzdHlsZT0iZmlsbDogI2ZmZjsiLz4KICA8cmVjdCB4PSIxOTMuNSIgeT0iMjAwLjMiIHdpZHRoPSIyNS40IiBoZWlnaHQ9IjguOCIgc3R5bGU9ImZpbGw6ICNmZmY7Ii8+CiAgPHJlY3QgeD0iMTkzLjUiIHk9IjIyMC44IiB3aWR0aD0iMjUuNCIgaGVpZ2h0PSI4LjgiIHN0eWxlPSJmaWxsOiAjZmZmOyIvPgogIDxyZWN0IHg9IjE5My41IiB5PSIyNDEuNSIgd2lkdGg9IjI1LjQiIGhlaWdodD0iOC44IiBzdHlsZT0iZmlsbDogI2ZmZjsiLz4KPG1ldGFkYXRhPjxjMnBhOm1hbmlmZXN0PkFBQVdnbXAxYldJQUFBQWVhblZ0WkdNeWNHRUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lRQUFBQlpjYW5WdFlnQUFBRWRxZFcxa1l6SnRZUUFSQUJDQUFBQ3FBRGliY1FOMWNtNDZZekp3WVRvM00yVTRNVFZrT1Mxa05UUTNMVFJoWVdFdFltUXlaaTAyWmpBek9ETXdOV1V3WkRFQUFBQURsMnAxYldJQUFBQXBhblZ0WkdNeVlYTUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lTNWhjM05sY25ScGIyNXpBQUFBQUx4cWRXMWlBQUFBUkdwMWJXUmpZbTl5QUJFQUVJQUFBS29BT0p0eEUyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk13QUFBQUFZWXpKemFPUCsyQkN4dzJxWDd3VkNkSkZIMTBRQUFBQndZMkp2Y3FOcFpHTTZabTl5YldGMGJXbHRZV2RsTDNOMlp5dDRiV3hxYVc1emRHRnVZMlZKUkhnc2VHMXdPbWxwWkRveVpUSXhPRFJoTlMwM05tRmpMVFJqTkdFdE9HSmxOaTB3TUdRd04yRTNOR0ZpTWpkc2NtVnNZWFJwYjI1emFHbHdhSEJoY21WdWRFOW1BQUFCNG1wMWJXSUFBQUJCYW5WdFpHTmliM0lBRVFBUWdBQUFxZ0E0bTNFVFl6SndZUzVoWTNScGIyNXpMbll5QUFBQUFCaGpNbk5vSm1VcnF3b3o5bnVSQmVZVi9ld3dyUUFBQVpsalltOXlvbWRoWTNScGIyNXpncUptWVdOMGFXOXVhMk15Y0dFdWIzQmxibVZrYW5CaGNtRnRaWFJsY25PaGEybHVaM0psWkdsbGJuUnpnYUpqZFhKc2VDMXpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1sdVozSmxaR2xsYm5RdWRqTmthR0Z6YUZnZ0x6TjFGbTlaV2VqRkpnZUcwZzZaNWxMcm94ekxiczRuUGNHdm5nV3hsbHVrWm1GamRHbHZibmdkWTI5dExtRnVkR2h5YjNCcFl5NWpiR0YxWkdVdWNISnZkbWxrWldScWNHRnlZVzFsZEdWeWM2RjRIMk52YlM1aGJuUm9jbTl3YVdNdWIzSnBaMmx1TFdOdmJtWnBaR1Z1WTJWbmRXNXJibTkzYm10a1pYTmpjbWx3ZEdsdmJuaG1RMnhoZFdSbElIQnliM1pwWkdWa0lIUm9hWE1nWm1sc1pTQmhkQ0IwYUdVZ2NtVnhkV1Z6ZENCdlppQmhJSFZ6WlhJZ1lXNWtJRzFoZVNCb1lYWmxJR055WldGMFpXUWdiM0lnYlc5a2FXWnBaV1FnZEdobElHWnBiR1VnWTI5dWRHVnVkSE11YlhOdlpuUjNZWEpsUVdkbGJuU2haRzVoYldWbVEyeGhkV1JsY21Gc2JFRmpkR2x2Ym5OSmJtTnNkV1JsWlBVQUFBRElhblZ0WWdBQUFFQnFkVzFrWTJKdmNnQVJBQkNBQUFDcUFEaWJjUk5qTW5CaExtaGhjMmd1WkdGMFlRQUFBQUFZWXpKemFQUFZrVThVZFFoWk5sa2N4OTc3Qm0wQUFBQ0FZMkp2Y3FWallXeG5abk5vWVRJMU5tTndZV1JNQUFBQUFBQUFBQUFBQUFBQVpHaGhjMmhZSU1jckdrL2dLR1orNW5Sd25tK1ZvTS9WTG5leUZoV0RtWit4MVhPYWNZS1laRzVoYldWdWFuVnRZbVlnYldGdWFXWmxjM1JxWlhoamJIVnphVzl1YzRHaVpYTjBZWEowR1FuaVpteGxibWQwYUJrZUJBQUFBajVxZFcxaUFBQUFKMnAxYldSak1tTnNBQkVBRUlBQUFLb0FPSnR4QTJNeWNHRXVZMnhoYVcwdWRqSUFBQUFDRDJOaWIzS2xZMkZzWjJaemFHRXlOVFpwYzJsbmJtRjBkWEpsZUUxelpXeG1JMnAxYldKbVBTOWpNbkJoTDNWeWJqcGpNbkJoT2pjelpUZ3hOV1E1TFdRMU5EY3ROR0ZoWVMxaVpESm1MVFptTURNNE16QTFaVEJrTVM5ak1uQmhMbk5wWjI1aGRIVnlaV3BwYm5OMFlXNWpaVWxFZUN4NGJYQTZhV2xrT21ZMU9XSTFOV0V4TFdNMVlqY3RORE5sTWkxaE5XSTVMVGhoWVRBellqSXlZemhqTW5KamNtVmhkR1ZrWDJGemMyVnlkR2x2Ym5PRG9tTjFjbXg0TFhObGJHWWphblZ0WW1ZOVl6SndZUzVoYzNObGNuUnBiMjV6TDJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTTJSb1lYTm9XQ0F2TTNVV2IxbFo2TVVtQjRiU0Rwbm1VdXVqSE10dXppYzl3YStlQmJHV1c2SmpkWEpzZUNwelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbUZqZEdsdmJuTXVkakprYUdGemFGZ2dXdHZWd0FCNWw0S2RrbnVCcEZBeVgzMkpKODlObGdBYkpISnZ5VmZON2d5aVkzVnliSGdwYzJWc1ppTnFkVzFpWmoxak1uQmhMbUZ6YzJWeWRHbHZibk12WXpKd1lTNW9ZWE5vTG1SaGRHRmthR0Z6YUZnZ21La1NGNmxVeGlJcXpGSU1lVHdHRlcyaklmdDRkU0VSa2ptdW5QdDlHbkYwWTJ4aGFXMWZaMlZ1WlhKaGRHOXlYMmx1Wm0ralpHNWhiV1Z2UVc1MGFISnZjR2xqSUVacGJHVnpaM1psY25OcGIyNWxNUzR3TGpCcmMzQmxZMVpsY25OcGIyNWxNaTQwTGpBQUFCQTRhblZ0WWdBQUFDaHFkVzFrWXpKamN3QVJBQkNBQUFDcUFEaWJjUU5qTW5CaExuTnBaMjVoZEhWeVpRQUFBQkFJWTJKdmN0S0VXUUlTb2dFbUdDRlpBZ293Z2dJR01JSUJqYUFEQWdFQ0FoUkE1YUFLN3NJNTBMNjRnL29HUWdVOVoxVVRBREFLQmdncWhrak9QUVFEQXpCSk1SY3dGUVlEVlFRS0V3NUJiblJvY205d2FXTXNJRkJDUXpFdU1Dd0dBMVVFQXhNbFFXNTBhSEp2Y0dsaklFTnZiblJsYm5RZ1EzSmxaR1Z1ZEdsaGJITWdVbTl2ZENCRFFUQWVGdzB5TmpBNE1EY3hPRFF6TlRaYUZ3MHlPREE0TURZeE9UUXpOVFphTUVReEZ6QVZCZ05WQkFvVERrRnVkR2h5YjNCcFl5d2dVRUpETVNrd0p3WURWUVFERXlCQmJuUm9jbTl3YVdNZ1EyeGhkV1JsSUVOdmJuUmxiblFnVTJsbmJtbHVaekJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSmg2Q212TFVCZ0ZGTlUwdlVLbE9WdEU2ZGpkMTdMNVN1d1gwTGVtRmlzQk0zZGtkLzNjeWp4RkEzUW81UzQ2ZlgwL2loWTBWWjdtZmI5S0Y3MDN0NU9qV0RCV01BNEdBMVVkRHdFQi93UUVBd0lIZ0RBVkJnTlZIU1VFRGpBTUJnb3JCZ0VFQVlQb1hnSUJNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVV6bEhpQklGT1pGc2orT1BFejVvK25NSFhYTUl3Q2dZSUtvWkl6ajBFQXdNRFp3QXdaQUl3TVhNZEZKNEJldExMVlk3T1J1RTlub3FiYkFaT1puL2FBclh5VHdGQVpmS3JQenhGMnZQb0pOZjErVUNkZzFYR0FqQndYMXpkOVdHcVlrcW1MNVNGcXcxUXlTanIxekpmcEpNOSsxcmREd1NQTE1PUE9qS3VpWGpvVS9wVVVlRzlSd21oWTNCaFpGa05uZ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVBaWVFCUGJHUXpxRFVQWU4vZ1M2cXRwNXJUSkZ2V2RwUkZHV0lOdTdNVW1ua01iWXlZRzhoODBSVnVWNUpWa0x1RzAvVVVSalpwNFM4dHJyei9TWWxIcFhNND08L2MycGE6bWFuaWZlc3Q+PC9tZXRhZGF0YT48L3N2Zz4K" alt=""><h1>Transfer pickups guide</h1><span class="sp"></span>
+<div class="gd-mode" style="display:none"><button id="mTour" class="on">Step-by-step tour</button><button id="mExp">Click to explore</button></div></div>
+<div class="gd-wrap">
+<p class="gd-hint" id="gdHint" style="display:none">Click an orange dot to see what that part of the board means.</p>
+<div class="gd-vp" id="vp"><div id="stage">
+<div id="title1" class="layer"></div><div id="desk" class="layer"></div><div id="title2" class="layer"></div><div id="phone" class="layer"></div><div id="title3" class="layer"></div>
+</div><div id="gdDots"></div></div>
+<div class="gd-panel" id="panel"><div class="gd-txt"><div class="gd-ch" id="gCh"></div><h2 id="gT"></h2><div id="gX"></div></div>
+<div class="gd-nav"><div class="gd-btns"><button class="gd-btn" id="bBack">◀ Back</button><button class="gd-btn p" id="bNext">Next ▶</button></div><div class="gd-cnt" id="gCnt"></div><div class="gd-dots" id="gDots"></div></div></div>
+<div class="gd-idx" id="idx"></div>
+</div>
+<script>const $=id=>document.getElementById(id);
+const ease=x=>x<0?0:x>1?1:x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const clamp=x=>Math.max(0,Math.min(1,x));
+function typed(s,t0,t1,t){if(t<t0)return '';return s.slice(0,Math.round(s.length*clamp((t-t0)/(t1-t0))));}
+const BG={exp:'#F3F4F5',rec:'#D6DBE2',wait:'#FFF1AD',seen:'#FFFFFF',adm:'#F7D3D3',sd:'#D3E4F5',closed:'#D0D3D6'};
+const BGLEFT={adm:'#FCEEEE',sd:'#EDF3FA'};
+const ACU={STABLE:'#43A047',WATCHER:'#F57C00',UNSTABLE:'#E53935',TRIAGE:'#9E9E9E'};
+const LOGO='data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNTcuOCAzNTguNyIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij4KICA8cGF0aCBkPSJNMTc4LjksMEM4MC4xLDAsMCw4MC4yLDAsMTc4LjlzODAuMSwxNzkuOCwxNzguOSwxNzkuOCwxNzguOS04MS4yLDE3OC45LTE3OS44UzI3Ny43LDAsMTc4LjksMFpNMTc4LjksMzM4LjRjLTg4LDAtMTU5LjQtNzEuNC0xNTkuNC0xNTkuNFM5MSwxOS42LDE3OC45LDE5LjZzMTU5LjMsNzEuMiwxNTkuNCwxNTkuNGMwLDg4LTcxLjQsMTU5LjQtMTU5LjQsMTU5LjRaIiBzdHlsZT0iZmlsbDogI2ZmZjsiLz4KICA8cGF0aCBkPSJNNzAuNSwyMDkuMWMwLDgxLjIsMTAxLjUsMTI1LjIsMTA1LjUsMTI3LjFsMi45LDEsMy4xLTEuOWM0LjktMS44LDEwNS41LTQ2LjksMTA1LjUtMTI0LjFWNjQuNkg3MC41djE0NC41Wk04Ni4xLDIwOS4ydi00My45aDg3Ljh2MTEuM2MtMi4yLS41LTctMS42LTEyLjQtLjgtMi45LDAtNS45LDEtOC44LDEtNSwwLTguOCwxLTEyLjgsMWgtMjIuNXY5OC44aDE5LjVjNy43LDAsMTIuNy0xLDE3LjYtMSw0LjctMSw4LjctMSwxNC42LTEsMSwwLDEuOS45LDIuOSwxLjkuNC41LDEsMS4zLDEuOSwyLjF2NDAuMWMtMjQuMS0xMi41LTg3LjgtNTAuOS04Ny44LTEwOS41Wk0xNzMuOSwyNjQuNWMtMS40LS40LTMuMS0uNy00LjgtLjctNi44LDAtMTAuNywwLTE1LjQsMS00LjgsMC05LjcsMS0xNi42LDFoLTYuOXYtNzYuMWgxMC44YzMuNywwLDguNywwLDEzLjYtMSwyLjksMCw1LjktMSw4LjgtMSw1LTEsOS45LDAsOS45LDAsLjIuMS40LjIuNi4zdjc2LjVoMFpNMTg1LjYsMTg4LjJjLjMtLjIuOC0uNSwxLjMtLjUsMCwwLDUtMSw5LjksMCwyLjksMCw1LjksMSw4LjgsMSw0LjgsMCw5LjcsMSwxMy42LDFoMTAuOHY3Ni4xaC02LjljLTYuNywwLTExLjctMS0xNi42LTEtNS0xLTkuOS0xLTE1LjgtMS0xLjksMC0zLjYuMy01LjEuOHYtNzYuNFpNMTg1LjYsMTg4LjF2LS41bC40LjFjLS4yLjItLjMuMy0uNC40Wk0xODUuNiwzMTguN3YtNDAuNWMuOC0uNSwxLjYtMS4xLDIuNS0xLjdxMS0xLjksMi45LTEuOWM1LjgsMCw5LjcsMSwxNC42LDFzOS44LDEsMTcuNiwxaDE5LjR2LTk4LjhoLTIyLjVjLTQsMC03LjksMC0xMi44LTEtMi45LDAtNS45LTEtOC44LTEtNS40LDAtMTEsLjctMTIuOS45di0xMS40aDg4LjF2NDYuOGMwLDU1LjEtNjQuNiw5NC4xLTg4LjEsMTA2LjZaTTI3My43LDE1Mi41SDg2LjF2LTcyLjRoMTg3LjZ2NzIuNFoiIHN0eWxlPSJmaWxsOiAjZmZmOyIvPgogIDxwYXRoIGQ9Ik0xMTIuNiwxMzYuOGM2LjgsNC45LDE4LjYsMTEuOCwxOC42LDExLjhsMS45LDEsMi45LTFjLjksMCwxMS43LTYuOSwxOS41LTExLjgsNS45LTQsOC44LTcuOSw4LjgtMTIuOHYtNDFoLTYxLjZ2NDFjMS4xLDQsNCw4LjgsOS45LDEyLjhaTTE0OC43LDEyOC45Yy00LjgsMy0xMi42LDgtMTYuNiw5LjktNC0yLjEtMTAuOS03LTE1LjgtOS45LTMtMS45LTQuOS00LjktNC45LTUuOXYtMTIuNWg0Mi4ydjEzLjVjMCwyLTMsMy45LTQuOSw0LjlaTTExMS41LDkxLjh2MWg0Mi4xdjguOWgtNDIuMmMwLTMuMywwLTYuNy4xLTkuOWgwWiIgc3R5bGU9ImZpbGw6ICNmZmY7Ii8+CiAgPHBhdGggZD0iTTIwOC4yLDEzNi44YzYuOCw0LjksMTguNiwxMS44LDE4LjYsMTEuOGwxLjksMSwyLjktMWMuOSwwLDExLjctNi45LDE5LjUtMTEuOCw1LjktNCw4LjgtNy45LDguOC0xMi44di00MWgtNjEuNnY0MWMxLjEsNCw0LDguOCw5LjksMTIuOFpNMjQ0LjYsMTI4LjljLTQuOSwzLTEyLjYsOC0xNi42LDkuOS00LjEtMi4xLTEwLjktNy0xNS44LTkuOS0zLTEuOS00LjktNC45LTQuOS01Ljl2LTEuOGwyMC41LTE0LjYsMjEuNywxNC4xdjMuM2MwLDItMywzLjktNC45LDQuOVpNMjA3LjUsOTEuOHYxaDQydjE3LjdsLTIxLjctMTQuNy0yMC41LDE0LjR2LTE4LjRoLjJaIiBzdHlsZT0iZmlsbDogI2ZmZjsiLz4KICA8cmVjdCB4PSIxMzYuOCIgeT0iMjAwLjMiIHdpZHRoPSIyNS40IiBoZWlnaHQ9IjguOCIgc3R5bGU9ImZpbGw6ICNmZmY7Ii8+CiAgPHJlY3QgeD0iMTM2LjgiIHk9IjIyMC44IiB3aWR0aD0iMjUuNCIgaGVpZ2h0PSI4LjgiIHN0eWxlPSJmaWxsOiAjZmZmOyIvPgogIDxyZWN0IHg9IjEzNi44IiB5PSIyNDEuNSIgd2lkdGg9IjI1LjQiIGhlaWdodD0iOC44IiBzdHlsZT0iZmlsbDogI2ZmZjsiLz4KICA8cmVjdCB4PSIxOTMuNSIgeT0iMjAwLjMiIHdpZHRoPSIyNS40IiBoZWlnaHQ9IjguOCIgc3R5bGU9ImZpbGw6ICNmZmY7Ii8+CiAgPHJlY3QgeD0iMTkzLjUiIHk9IjIyMC44IiB3aWR0aD0iMjUuNCIgaGVpZ2h0PSI4LjgiIHN0eWxlPSJmaWxsOiAjZmZmOyIvPgogIDxyZWN0IHg9IjE5My41IiB5PSIyNDEuNSIgd2lkdGg9IjI1LjQiIGhlaWdodD0iOC44IiBzdHlsZT0iZmlsbDogI2ZmZjsiLz4KPG1ldGFkYXRhPjxjMnBhOm1hbmlmZXN0PkFBQVdnbXAxYldJQUFBQWVhblZ0WkdNeWNHRUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lRQUFBQlpjYW5WdFlnQUFBRWRxZFcxa1l6SnRZUUFSQUJDQUFBQ3FBRGliY1FOMWNtNDZZekp3WVRvM00yVTRNVFZrT1Mxa05UUTNMVFJoWVdFdFltUXlaaTAyWmpBek9ETXdOV1V3WkRFQUFBQURsMnAxYldJQUFBQXBhblZ0WkdNeVlYTUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lTNWhjM05sY25ScGIyNXpBQUFBQUx4cWRXMWlBQUFBUkdwMWJXUmpZbTl5QUJFQUVJQUFBS29BT0p0eEUyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk13QUFBQUFZWXpKemFPUCsyQkN4dzJxWDd3VkNkSkZIMTBRQUFBQndZMkp2Y3FOcFpHTTZabTl5YldGMGJXbHRZV2RsTDNOMlp5dDRiV3hxYVc1emRHRnVZMlZKUkhnc2VHMXdPbWxwWkRveVpUSXhPRFJoTlMwM05tRmpMVFJqTkdFdE9HSmxOaTB3TUdRd04yRTNOR0ZpTWpkc2NtVnNZWFJwYjI1emFHbHdhSEJoY21WdWRFOW1BQUFCNG1wMWJXSUFBQUJCYW5WdFpHTmliM0lBRVFBUWdBQUFxZ0E0bTNFVFl6SndZUzVoWTNScGIyNXpMbll5QUFBQUFCaGpNbk5vSm1VcnF3b3o5bnVSQmVZVi9ld3dyUUFBQVpsalltOXlvbWRoWTNScGIyNXpncUptWVdOMGFXOXVhMk15Y0dFdWIzQmxibVZrYW5CaGNtRnRaWFJsY25PaGEybHVaM0psWkdsbGJuUnpnYUpqZFhKc2VDMXpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1sdVozSmxaR2xsYm5RdWRqTmthR0Z6YUZnZ0x6TjFGbTlaV2VqRkpnZUcwZzZaNWxMcm94ekxiczRuUGNHdm5nV3hsbHVrWm1GamRHbHZibmdkWTI5dExtRnVkR2h5YjNCcFl5NWpiR0YxWkdVdWNISnZkbWxrWldScWNHRnlZVzFsZEdWeWM2RjRIMk52YlM1aGJuUm9jbTl3YVdNdWIzSnBaMmx1TFdOdmJtWnBaR1Z1WTJWbmRXNXJibTkzYm10a1pYTmpjbWx3ZEdsdmJuaG1RMnhoZFdSbElIQnliM1pwWkdWa0lIUm9hWE1nWm1sc1pTQmhkQ0IwYUdVZ2NtVnhkV1Z6ZENCdlppQmhJSFZ6WlhJZ1lXNWtJRzFoZVNCb1lYWmxJR055WldGMFpXUWdiM0lnYlc5a2FXWnBaV1FnZEdobElHWnBiR1VnWTI5dWRHVnVkSE11YlhOdlpuUjNZWEpsUVdkbGJuU2haRzVoYldWbVEyeGhkV1JsY21Gc2JFRmpkR2x2Ym5OSmJtTnNkV1JsWlBVQUFBRElhblZ0WWdBQUFFQnFkVzFrWTJKdmNnQVJBQkNBQUFDcUFEaWJjUk5qTW5CaExtaGhjMmd1WkdGMFlRQUFBQUFZWXpKemFQUFZrVThVZFFoWk5sa2N4OTc3Qm0wQUFBQ0FZMkp2Y3FWallXeG5abk5vWVRJMU5tTndZV1JNQUFBQUFBQUFBQUFBQUFBQVpHaGhjMmhZSU1jckdrL2dLR1orNW5Sd25tK1ZvTS9WTG5leUZoV0RtWit4MVhPYWNZS1laRzVoYldWdWFuVnRZbVlnYldGdWFXWmxjM1JxWlhoamJIVnphVzl1YzRHaVpYTjBZWEowR1FuaVpteGxibWQwYUJrZUJBQUFBajVxZFcxaUFBQUFKMnAxYldSak1tTnNBQkVBRUlBQUFLb0FPSnR4QTJNeWNHRXVZMnhoYVcwdWRqSUFBQUFDRDJOaWIzS2xZMkZzWjJaemFHRXlOVFpwYzJsbmJtRjBkWEpsZUUxelpXeG1JMnAxYldKbVBTOWpNbkJoTDNWeWJqcGpNbkJoT2pjelpUZ3hOV1E1TFdRMU5EY3ROR0ZoWVMxaVpESm1MVFptTURNNE16QTFaVEJrTVM5ak1uQmhMbk5wWjI1aGRIVnlaV3BwYm5OMFlXNWpaVWxFZUN4NGJYQTZhV2xrT21ZMU9XSTFOV0V4TFdNMVlqY3RORE5sTWkxaE5XSTVMVGhoWVRBellqSXlZemhqTW5KamNtVmhkR1ZrWDJGemMyVnlkR2x2Ym5PRG9tTjFjbXg0TFhObGJHWWphblZ0WW1ZOVl6SndZUzVoYzNObGNuUnBiMjV6TDJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTTJSb1lYTm9XQ0F2TTNVV2IxbFo2TVVtQjRiU0Rwbm1VdXVqSE10dXppYzl3YStlQmJHV1c2SmpkWEpzZUNwelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbUZqZEdsdmJuTXVkakprYUdGemFGZ2dXdHZWd0FCNWw0S2RrbnVCcEZBeVgzMkpKODlObGdBYkpISnZ5VmZON2d5aVkzVnliSGdwYzJWc1ppTnFkVzFpWmoxak1uQmhMbUZ6YzJWeWRHbHZibk12WXpKd1lTNW9ZWE5vTG1SaGRHRmthR0Z6YUZnZ21La1NGNmxVeGlJcXpGSU1lVHdHRlcyaklmdDRkU0VSa2ptdW5QdDlHbkYwWTJ4aGFXMWZaMlZ1WlhKaGRHOXlYMmx1Wm0ralpHNWhiV1Z2UVc1MGFISnZjR2xqSUVacGJHVnpaM1psY25OcGIyNWxNUzR3TGpCcmMzQmxZMVpsY25OcGIyNWxNaTQwTGpBQUFCQTRhblZ0WWdBQUFDaHFkVzFrWXpKamN3QVJBQkNBQUFDcUFEaWJjUU5qTW5CaExuTnBaMjVoZEhWeVpRQUFBQkFJWTJKdmN0S0VXUUlTb2dFbUdDRlpBZ293Z2dJR01JSUJqYUFEQWdFQ0FoUkE1YUFLN3NJNTBMNjRnL29HUWdVOVoxVVRBREFLQmdncWhrak9QUVFEQXpCSk1SY3dGUVlEVlFRS0V3NUJiblJvY205d2FXTXNJRkJDUXpFdU1Dd0dBMVVFQXhNbFFXNTBhSEp2Y0dsaklFTnZiblJsYm5RZ1EzSmxaR1Z1ZEdsaGJITWdVbTl2ZENCRFFUQWVGdzB5TmpBNE1EY3hPRFF6TlRaYUZ3MHlPREE0TURZeE9UUXpOVFphTUVReEZ6QVZCZ05WQkFvVERrRnVkR2h5YjNCcFl5d2dVRUpETVNrd0p3WURWUVFERXlCQmJuUm9jbTl3YVdNZ1EyeGhkV1JsSUVOdmJuUmxiblFnVTJsbmJtbHVaekJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSmg2Q212TFVCZ0ZGTlUwdlVLbE9WdEU2ZGpkMTdMNVN1d1gwTGVtRmlzQk0zZGtkLzNjeWp4RkEzUW81UzQ2ZlgwL2loWTBWWjdtZmI5S0Y3MDN0NU9qV0RCV01BNEdBMVVkRHdFQi93UUVBd0lIZ0RBVkJnTlZIU1VFRGpBTUJnb3JCZ0VFQVlQb1hnSUJNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVV6bEhpQklGT1pGc2orT1BFejVvK25NSFhYTUl3Q2dZSUtvWkl6ajBFQXdNRFp3QXdaQUl3TVhNZEZKNEJldExMVlk3T1J1RTlub3FiYkFaT1puL2FBclh5VHdGQVpmS3JQenhGMnZQb0pOZjErVUNkZzFYR0FqQndYMXpkOVdHcVlrcW1MNVNGcXcxUXlTanIxekpmcEpNOSsxcmREd1NQTE1PUE9qS3VpWGpvVS9wVVVlRzlSd21oWTNCaFpGa05uZ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVBaWVFCUGJHUXpxRFVQWU4vZ1M2cXRwNXJUSkZ2V2RwUkZHV0lOdTdNVW1ua01iWXlZRzhoODBSVnVWNUpWa0x1RzAvVVVSalpwNFM4dHJyei9TWWxIcFhNND08L2MycGE6bWFuaWZlc3Q+PC9tZXRhZGF0YT48L3N2Zz4K';
+function tileHTML(tl){return `<div class="tile" id="${tl.id||''}"><div class="c"><span>${tl.cap}</span>${tl.right?`<span style="color:${tl.rc||'#1E6B1E'}">${tl.right}</span>`:''}</div>${tl.big?`<div class="big">${tl.big}</div>`:`<div class="v ${tl.cls||''}" ${tl.cls?'':'style="padding-left:4px"'}><span>${tl.v}</span>${tl.time?`<small>${tl.time}</small>`:''}</div>`}<div class="n">${tl.n||''}</div></div>`;}
+function deskHTML(cfg){
+ return `<div class="bar"><div class="brand"><img src="${LOGO}"><b>CUHA</b><i></i><span>Emergency &amp; Critical Care</span></div>
+  <div class="tab on">ER Board</div><div class="tab">CC Board</div><div class="tab">Research Projects</div>
+  <div class="barr"><span class="up">Updated ${cfg.updated}</span><div class="ob" id="obHist">History</div><div class="ob" id="obWall">Wall view</div><div class="ob">Feedback</div></div></div>
+ <div class="hdr"><div class="ttl"><h2>ER Today</h2><div class="d">${cfg.date}</div><b id="chief">Chief: ${cfg.chief}</b></div>${cfg.tiles.map(tileHTML).join('')}</div>
+ <div class="flt"><span class="lab">Show:</span>${cfg.chips.map(c=>`<div class="chip${c.sp?' sp':''}" id="${c.id}"></div>`).join('')}<span class="showing" id="showing"></span></div>
+ <div class="tbl" id="tbl"><div class="grid th"><div>Patient</div><div>MRN</div><div>Signalment</div><div>Arrived / ETA</div><div>Dr in room</div><div>Complaint</div><div>Clinician</div><div>Student</div><div>ERT/ESA</div><div>Status / To do</div><div>Vitals / Notes</div><div>Svc</div><div>Loc</div><div>Actions</div></div><div id="rows">${cfg.rows.map(rowHTML).join('')}</div></div>`;
+}
+function acuH(v,pos){return v?`<span class="acu${pos=='b'?' b':''}" style="background:${ACU[v]}">${v}</span>`:'';}
+function rowHTML(r){
+ const bg=r.left?BGLEFT[r.kind]:BG[r.kind]; const ink=r.left?'#787878':'#242424';
+ const pre=(r.bar=='x'?'<div class="xbar" id="xb_'+r.id+'"></div>':'')+(r.bar=='r'?'<div class="rbar" id="rb_'+r.id+'"></div>':'');
+ const tags=(r.tags||[]).map(g=>`<span class="tg ${g[1]}">${g[0]}</span>`).join('');
+ const stc=r.tx?`style="background:#B6D7A8"`:'';
+ return pre+`<div class="grid row" id="${r.id}" style="background:${bg};color:${ink}">
+ <div id="pt_${r.id}"><div class="nm">${r.name}</div><div class="tags">${tags}</div></div>
+ <div><span class="mrn" id="mrn_${r.id}">${r.mrn}</span></div><div>${r.sig}</div>
+ <div id="arr_${r.id}">${r.arr}${r.wt?`<span class="wt">${r.wt}</span>`:''}${r.rc?`<span class="rc">${r.rc}</span>`:''}</div>
+ <div>${r.dr||''}</div><div>${r.cc}</div><div>${r.clin||''}</div><div>${r.stu||''}</div><div>${r.ert||''}</div>
+ <div class="stc" id="st_${r.id}" ${stc}>${r.st}${r.tx?'<br>'+r.tx:''}${r.plan?`<span class="plan">${r.plan}</span>`:''}</div>
+ <div>${r.vit||''}</div><div><span class="svc" id="svc_${r.id}">${r.svc||''}</span></div>
+ <div id="loc_${r.id}">${r.loc||''}${r.loc&&r.acu?'<br>':''}${acuH(r.acu,r.acuPos)}</div><div></div></div>`;
+}
+function pcardHTML(c){
+ return `<div class="pcard" id="${c.id||''}" style="background:${c.bg}"><div class="st" style="background:${c.stripe}"></div>
+ <div class="pl"><span class="a" style="font-weight:700;font-size:15px">${c.dot?`<span class="dot" style="background:${c.dot}"></span>`:''}${c.name}${(c.tags||[]).map(g=>`<span class="ptg" style="background:${g[1]}">${g[0]}</span>`).join('')}</span><span class="b">${c.r1||''}</span></div>
+ <div class="pl"><span class="a">${c.l2}</span><span class="b" ${c.svcId?`id="${c.svcId}"`:''} style="${c.svcStyle||''}">${c.r2||''}</span></div>
+ <div class="pl pl3"><span class="a">${c.l3}</span><span class="b" style="color:#242424">${c.r3||''}</span></div></div>`;
+}
+function phoneHTML(cfg){
+ return `<div class="pframe"><div class="pscr" id="pscr"><div class="pnotch"></div>
+ <div class="pbar"><div class="pr1"><img src="${LOGO}"><b>CUHA</b><i></i><span>Emergency &amp; Critical Care</span><div class="pfb">Feedback</div></div>
+ <div class="ptabs"><div class="ptab on">ER Board</div><div class="ptab">CC Board</div><div class="ptab">Research</div></div></div>
+ <div class="phd"><div class="top"><div><h4>ER Today</h4><div class="u">Updated ${cfg.updated} · Chief: ${cfg.chief}</div></div><div class="ct">Cases today ${cfg.cases}<br>${cfg.paused?'<span class="ptag" id="pPaused">PAUSED</span>':''}</div></div>
+ <div class="ptiles" id="ptiles">${cfg.ptiles.map(p=>`<div class="pt" style="border-color:${p.bc};background:${p.bg}">${p.cap}${p.rng?`<em style="color:${p.c}">${p.rng}</em>`:''}<b style="color:${p.c||'#242424'}">${p.v}</b></div>`).join('')}</div>
+ <div class="psrch" id="psrch">Search name, client, MRN or service</div>
+ <div class="pchips">${['Active','Waiting','Seen','Expected','Xfers'].map(x=>`<div class="pchip" id="pc_${x}">${x}</div>`).join('')}</div></div>
+ <div class="plist" id="plist"></div>${cfg.extra||''}</div></div><div class="side"><div class="k">ON YOUR PHONE</div><div class="m" id="sm"></div></div>`;
+}
+function rect(id){return $(id).getBoundingClientRect();}
+function center(id,dx=0,dy=0){const r=rect(id);return [r.left+r.width/2+dx,r.top+r.height/2+dy];}
+function setCaption(t,caps,tEnd){let cp=null;for(const c of caps)if(t>=c[0]&&t<c[1])cp=c;
+ const cw=$('capw');if(cp){cw.style.display='flex';$('capn').textContent=cp[2];$('capn').style.display=cp[2]===''?'none':'inline-flex';$('capt').innerHTML=cp[3];cw.style.opacity=Math.min(clamp((t-cp[0]+.3)/.3),clamp((tEnd-t)/.3));}else cw.style.display='none';}
+function setHL(box,t){const hl=$('hl');if(box){hl.style.display='block';Object.assign(hl.style,{left:box[0]+'px',top:box[1]+'px',width:box[2]+'px',height:box[3]+'px'});hl.style.opacity=.6+.4*Math.sin(t*6);}else hl.style.display='none';}
+function unionBox(ids,pad=5){let L=1e9,T=1e9,R=-1e9,B=-1e9;for(const id of ids){const r=rect(id);if(r.height<2)continue;L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom);}return L>R?null:[L-pad,T-pad,R-L+2*pad,B-T+2*pad];}
+function pointer(t,seq,mode,clickOnly){
+ const cur=$('cur'),rip=$('rip'),tap=$('tap');cur.style.display='none';rip.style.display='none';tap.style.display='none';
+ if(!seq)return;
+ const pos=w=>{if(Array.isArray(w[1]))return w[1];try{return center(w[1],w[3]||0,w[4]||0);}catch(e){return [960,540];}};
+ let i=0;while(i<seq.length-1&&seq[i+1][0]<=t)i++;
+ let p;if(t<=seq[0][0])p=pos(seq[0]);else if(i>=seq.length-1)p=pos(seq[seq.length-1]);
+ else{const a=seq[i],b=seq[i+1];const k=ease((t-a[0])/Math.max(.001,b[0]-a[0]));const pa=pos(a),pb=pos(b);p=[pa[0]+(pb[0]-pa[0])*k,pa[1]+(pb[1]-pa[1])*k];}
+ let lc=null;for(const w of seq)if(w[2]&&w[0]<=t&&t-w[0]<.5)lc=w;
+ let vis=1;if(clickOnly){vis=0;for(const w of seq)if(w[2]){const d=t-w[0];vis=Math.max(vis,Math.min(clamp((d+1.6)/.3),clamp((.9-d)/.3)));}if(vis<=0)return;}
+ if(mode=='desk'){cur.style.display='block';cur.style.opacity=vis;cur.style.left=p[0]+'px';cur.style.top=p[1]+'px';
+  if(lc){const q=(t-lc[0])/.5,r=14+40*q,c=pos(lc);rip.style.display='block';Object.assign(rip.style,{left:(c[0]-r)+'px',top:(c[1]-r)+'px',width:2*r+'px',height:2*r+'px',opacity:1-q});}}
+ else{tap.style.display='block';const r=lc?22+10*((t-lc[0])/.5):20;Object.assign(tap.style,{left:(p[0]-r)+'px',top:(p[1]-r)+'px',width:2*r+'px',height:2*r+'px',opacity:vis*(lc?1-.6*((t-lc[0])/.5):.55)});}
+}
+const OVERLAYS=`<div id="capw" class="capbar" style="display:none"><span class="stepn" id="capn"></span><span id="capt"></span></div>
+<div id="hl" class="hl" style="display:none"></div>
+<svg id="cur" viewBox="0 0 34 34" style="display:none"><path d="M4 2 L4 28 L11 21 L16 32 L21 30 L16 19 L26 19 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
+<div id="rip" class="rip" style="display:none"></div><div id="tap" class="tap" style="display:none"></div>`;
+</script>
+<script>
+$('stage').insertAdjacentHTML('beforeend',OVERLAYS);
+const rows=[
+ {id:'r1',kind:'adm',left:1,name:'Biscuit Okafor',mrn:'418210',sig:'6yo MN Lab',arr:'9:40 PM',dr:'9:58 PM',cc:'Collapse, pale MM',clin:'Chen',stu:'---',ert:'Alisha',st:'Admitted',svc:'CC',loc:'ICU<br>Left 10:55 PM'},
+ {id:'r2',kind:'adm',name:'Luna Marsh',mrn:'417655',sig:'9yo FS DSH',arr:'11:05 PM',dr:'11:20 PM',cc:'Linear foreign body, vomiting',clin:'Okoye',stu:'Lauren',ert:'Alisha',st:'Admitted',vit:'Stable overnight',svc:'',loc:'ER',acu:'STABLE',acuPos:'b'},
+ {id:'r3',kind:'adm',left:1,name:'Tucker Vale',mrn:'409982',sig:'11yo MN Beagle',arr:'1:20 AM',dr:'1:35 AM',cc:'Cluster seizures',clin:'Chen',stu:'---',ert:'Brennen',st:'Admitted',svc:'',loc:'ICU<br>Left 3:10 AM'},
+ {id:'r4',kind:'sd',name:'Hazel Brooks',mrn:'420377',sig:'5yo FS Boxer',arr:'5:45 AM',dr:'6:02 AM',cc:'Syncope, arrhythmia',clin:'Okoye',stu:'---',ert:'Julia',st:'Same-day transfer',vit:'VPCs on ECG',svc:'Cardio',loc:'ER',acu:'STABLE',acuPos:'b'},
+ {id:'r5',kind:'seen',name:'Moose Harlan',mrn:'421002',sig:'3yo MI GSD',arr:'5:58 AM',dr:'6:10 AM',cc:'Laceration L forelimb',clin:'Fletcher',stu:'Lauren',ert:'Brennen',st:'Seen',vit:'HR 110, MM pink',acu:'STABLE'},
+ {id:'r6',kind:'wait',name:'Rosie Delgado',tags:[['WALK-IN','w']],mrn:'395511',sig:'12yo FS Mix',arr:'6:31 AM',wt:'33 min',cc:'Not eating, lethargic',ert:'Julia',st:'Waiting',vit:'T 103.4',acu:'STABLE'},
+ {id:'r7',kind:'wait',name:'Ziggy Moreno',mrn:'421140',sig:'4mo MI DSH',arr:'6:52 AM',wt:'12 min',cc:'Sneezing, eye discharge',st:'Waiting',acu:'TRIAGE'},
+ {id:'r8',kind:'exp',bar:'x',name:'Pip Larsen',mrn:'421188',sig:'2yo FS Lab',arr:'ETA 7:30 AM',cc:'Ate grapes',st:'Expected'},
+];
+const cfg={updated:'7:04:12 AM',date:'Tue Dec 8, 7:04 AM',chief:'Fletcher',rows,
+ tiles:[{cap:'CASES TODAY',big:'3',n:'since 8 AM · 1 expected'},{cap:'CURRENT WAIT',v:'1–2 hrs'},{cap:'REFERRALS',v:'Accepting',cls:'g'},
+  {cap:'ICU',right:'2–3',v:'Open',cls:'g',time:'6:40 AM',n:'1 XL, 2 L, 2 med'},{cap:'INC',right:'1',rc:'#7A5A00',v:'Limited',cls:'y',time:'6:42 AM',n:'Smalls only'},
+  {cap:'URGENT CARE',v:'Open today',cls:'g'},{cap:'ER COORDINATOR',v:'Rivera'}],
+ chips:[{id:'cExp'},{id:'cWait'},{id:'cSeen'},{id:'cAdm'},{id:'cSd'},{id:'cClosed'},{id:'cTx',sp:1},{id:'cHide'},{id:'cComp',sp:1}]};
+$('desk').innerHTML=deskHTML(cfg)+`<div id="dshade" class="shade" style="display:none"></div>
+  <div id="ddlg" class="dlg" style="display:none"><div id="dtoast" class="toast" style="display:none">Pickup response saved</div>
+    <h3 id="dtitle"></h3><div class="sub" id="dsub"></div><div class="cap2">Responses</div><div class="resp" id="dresp"></div>
+    <div class="cap2">Your response for</div><div class="two"><div class="btn" id="dsvcA"></div><div class="btn" id="dsvcB"></div></div>
+    <div class="two"><div class="btn" id="dyes">Yes, we'll take this transfer</div><div class="btn" id="dno">Not yet</div></div>
+    <div class="ta" id="dta"></div><div class="foot"><div class="btn" id="dclose">Close</div><div class="btn p" id="dsave">Save</div></div></div>`;
+$('phone').innerHTML=phoneHTML({updated:'7:12 AM',chief:'Fletcher',cases:3,ptiles:[{cap:'Referrals',v:'Accepting',bc:'#3E8E3E',bg:'#E3F4DF',c:'#1E6B1E'},{cap:'ICU',rng:'2–3',v:'Open',bc:'#3E8E3E',bg:'#E3F4DF',c:'#1E6B1E'},{cap:'INC',rng:'1',v:'Limited',bc:'#BF9000',bg:'#FCF3CF',c:'#7A5A00'},{cap:'Coord',v:'Rivera',bc:'#ccc',bg:'#fff'}],
+ extra:`<div id="pshade" class="shade" style="display:none"></div><div id="psheet" class="psheet" style="display:none"><h5 id="ptitle"></h5><div class="sub" id="psub"></div>
+  <div class="cap2">Responses</div><div class="resp" id="presp"></div><div class="cap2">Your response for</div><div class="two"><div class="btn sel">Cardio</div></div>
+  <div class="two"><div class="btn" id="pyes">Yes, we'll take this transfer</div><div class="btn" id="pno">Not yet</div></div><div class="ta ph" id="pta">Add a comment or question (optional)</div>
+  <div class="foot"><div class="btn" id="pclose">Close</div><div class="btn p" id="psave">Save</div></div></div><div id="ptoast" class="ptoast" style="display:none">Pickup response saved</div>`});
+const T={t1:4,d0:4,d1:71,t2:71,p0:75,p1:104,end:111};
+const caps=[
+ [4.4,11,1,'Transfer cases are the <b>pink</b> (admitted) and <b>blue</b> (same-day transfer) rows. The <b>Svc</b> column shows the receiving service.'],
+ [11,19,2,'To see only transfers, turn off the <b>Expected</b>, <b>Waiting</b> and <b>Seen</b> filters.'],
+ [19,26,3,'The Svc cell shows each service\'s answer: plain = no response yet, <b>?</b> = comments, <b>✓</b> = taking the transfer.'],
+ [26,31,4,'Click the <b>Svc</b> cell to open the pickup notes for that case.'],
+ [31,36,5,'Read what the other services have said. Medicine is asking Surgery what they think.'],
+ [36,52,6,'Pick <b>your service</b>, click <b>Yes</b> if you\'re taking the case, reply in the comment box, and click <b>Save</b>.'],
+ [52,58,7,'Close the notes. The cell now shows <b>StSx ✓</b> and turns green.'],
+ [58,71,8,'If there are no questions, select <b>"Yes, we\'ll take this transfer"</b> and save your response.'],
+];
+const pcaps=[[75,83,'Open the ER Board on your phone and tap <b>Xfers</b> to see only transfer cases.'],[83,89,'Each card shows the service with its mark. <b>Tap the service</b> to open the pickup notes.'],[89,104,'No questions? Tap <b>Yes, we\'ll take this transfer</b> and <b>Save</b>. A comment is optional. Close the sheet to see the mark on the card.']];
+const LUNA_MED={s:'Med   ·   Not taking yet / questions',t:"Patel 12/8 6:52 am: We're worried that some of the foreign material has moved into the duodenum on the recheck rads this morning. StSx, what do you think?",c:'q'};
+const LUNA_ST={s:'StSx   ·   ✓ Taking the transfer',t:"Kim 12/8 7:05 am: taking the transfer\nKim 12/8 7:05 am: We agree. Looks like this probably needs an explore. We'll pick it up.",c:'y'};
+const BIS_CC={s:'CC   ·   ✓ Taking the transfer',t:'Lee 12/8 7:08 am: taking the transfer',c:'y'};
+const HAZ={s:'Cardio   ·   ✓ Taking the transfer',t:'Nguyen 12/8 7:14 am: taking the transfer',c:'y'};
+function ents(l){return l.length?l.map(e=>`<div class="ent ${e.c}"><div class="s">${e.s}</div><div class="t">${e.t}</div></div>`).join(''):'<div class="none">No responses yet.</div>';}
+const G='background:#DFF6DD;color:#0E5C0E;font-weight:700',O='background:#FFE4C4;color:#8A4B00;font-weight:700';
+function svcCell(id,t){
+ if(id=='r1'){const d=t>=64.4;return [d?'CC ✓':'CC',d?G:''];}
+ if(id=='r2'){const d=t>=50.4;return [d?'Med ? vs StSx ✓':'Med ? vs StSx',d?G:O];}
+ if(id=='r3')return ['Neuro ✓',G];
+ if(id=='r4')return ['Cardio',''];return ['',''];
+}
+function render(t){
+ const L=(id,a,b,f=.5)=>{$(id).style.opacity=Math.min(clamp((t-(a-f))/f),clamp((b+f-t)/f));};
+ $('title1').style.opacity=t<T.t1?1:clamp(1-(t-T.t1)/.5);
+ L('desk',T.d0+.5,T.d1,.5);L('title2',T.t2+.5,T.p0,.5);L('phone',T.p0+.5,T.p1,.5);
+ $('title3').style.opacity=clamp((t-T.p1)/.5);
+ const off={exp:12.5,wait:14,seen:15.5};let shown=0;
+ for(const r of rows){let h=58;if(off[r.kind]!==undefined)h=58*(1-ease((t-off[r.kind])/.35));
+  const el=$(r.id);el.style.height=h+'px';el.style.borderBottomWidth=h<1?'0':'1px';if(h>29)shown++;
+  const b=document.getElementById('xb_'+r.id);if(b)b.style.height=(4*h/58)+'px';
+  const s=svcCell(r.id,t),sv=$('svc_'+r.id);sv.textContent=s[0];sv.style.cssText=s[1];}
+ const chip=(id,label,n,o)=>{$(id).className='chip'+(o?' on':'')+(id=='cTx'||id=='cComp'?' sp':'');$(id).textContent=(o?'✓ ':'')+label+(n===''?'':' '+n);};
+ chip('cExp','Expected',1,t<12.5);chip('cWait','Waiting',2,t<14);chip('cSeen','Seen',1,t<15.5);chip('cAdm','Transfer',3,true);chip('cSd','Same day xfer',1,true);chip('cClosed','Closed',6,false);chip('cTx','Tx pending',0,false);chip('cHide','Hide left ER',2,false);chip('cComp','Compact rows','',false);
+ $('showing').textContent='Showing '+(shown+0)+' of 14';
+ const lunaOpen=t>=29&&t<54, bisOpen=t>=60.6&&t<66.4;
+ $('dshade').style.display=$('ddlg').style.display=(lunaOpen||bisOpen)?'block':'none';
+ if(lunaOpen){$('dtitle').textContent='Transfer pickup · Luna Marsh';$('dsub').textContent='Admitted · Med vs StSx · ER · Linear foreign body, vomiting';
+  $('dresp').innerHTML=ents(t>=50.4?[LUNA_MED,LUNA_ST]:[LUNA_MED]);$('dsvcA').textContent='Med';$('dsvcB').textContent='StSx';$('dsvcB').style.visibility='visible';
+  const st=t>=38.2;$('dsvcA').className='btn'+(st?'':' sel');$('dsvcB').className='btn'+(st?' sel':'');
+  const y=t>=40.2&&st;$('dyes').className='btn'+(y?' yes':'');$('dno').className='btn'+(y?'':' no');
+  const s="We agree. Looks like this probably needs an explore. We'll pick it up.";const tx=t>=50.4?'':typed(s,42.6,48.6,t);
+  $('dta').textContent=tx||'Add a comment or question (optional)';$('dta').className='ta'+(tx?'':' ph')+(t>=42.2&&t<50.4?' focus':'');
+  $('dtoast').style.display=(t>=50.4&&t<52.8)?'flex':'none';}
+ if(bisOpen){$('dtitle').textContent='Transfer pickup · Biscuit Okafor';$('dsub').textContent='Admitted · CC · ICU · Collapse, pale MM';
+  $('dresp').innerHTML=ents(t>=64.4?[BIS_CC]:[]);$('dsvcA').textContent='CC';$('dsvcA').className='btn sel';$('dsvcB').style.visibility='hidden';
+  const y=t>=62.2;$('dyes').className='btn'+(y?' yes':'');$('dno').className='btn'+(y?'':' no');
+  $('dta').textContent='Add a comment or question (optional)';$('dta').className='ta ph';$('dtoast').style.display=(t>=64.4&&t<66.4)?'flex':'none';}
+ // phone
+ const xf=t>=78;
+ for(const x of ['Active','Waiting','Seen','Expected','Xfers'])$('pc_'+x).className='pchip'+((xf?x=='Xfers':x=='Active')?' on':'');
+ const hazS=t>=95?['Cardio ✓','color:#0E5C0E;font-weight:800']:['Cardio',''];
+ const pc=[
+  {name:'Hazel Brooks',dot:ACU.STABLE,bg:'#D3E4F5',stripe:'#5A91D2',r1:'Day of xfer',l2:'5yo FS Boxer · Syncope, arrhythmia',r2:hazS[0],svcStyle:hazS[1],svcId:'pcHaz',l3:'MRN 420377 · Dr 6:02 AM · Okoye · Julia',r3:'ER',x:1},
+  {name:'Biscuit Okafor',bg:'#FCEEEE',stripe:'#D16969',r1:'Left 10:55 PM',l2:'6yo MN Lab · Collapse, pale MM',r2:'CC ✓',svcStyle:'color:#0E5C0E;font-weight:800',l3:'MRN 418210 · Dr 9:58 PM · Chen · Alisha',r3:'ICU',x:1},
+  {name:'Luna Marsh',dot:ACU.STABLE,bg:'#F7D3D3',stripe:'#D16969',r1:'Admitted',l2:'9yo FS DSH · Linear foreign body',r2:'Med ? vs StSx ✓',svcStyle:'color:#0E5C0E;font-weight:800',l3:'MRN 417655 · Dr 11:20 PM · Okoye · Alisha',r3:'ER',x:1},
+  {name:'Tucker Vale',bg:'#FCEEEE',stripe:'#D16969',r1:'Left 3:10 AM',l2:'11yo MN Beagle · Cluster seizures',r2:'Neuro ✓',svcStyle:'color:#0E5C0E;font-weight:800',l3:'MRN 409982 · Dr 1:35 AM · Chen · Brennen',r3:'ICU',x:1},
+  {name:'Moose Harlan',dot:ACU.STABLE,bg:'#fff',stripe:'#C8C8C8',r1:'Seen',l2:'3yo MI GSD · Laceration L forelimb',l3:'MRN 421002 · Dr 6:10 AM · Fletcher · Brennen',x:0},
+  {name:'Rosie Delgado',dot:ACU.STABLE,tags:[['WALK-IN','#0F6CBD']],bg:'#FFF1AD',stripe:'#D6B200',r1:'Waiting 41 min',l2:'12yo FS Mix · Not eating, lethargic',l3:'MRN 395511 · Arr 6:31 AM · Julia',x:0},
+  {name:'Ziggy Moreno',dot:ACU.TRIAGE,bg:'#FFF1AD',stripe:'#D6B200',r1:'Waiting 20 min',l2:'4mo MI DSH · Sneezing, eye discharge',l3:'MRN 421140 · Arr 6:52 AM',x:0}];
+ $('plist').innerHTML=pc.filter(c=>!xf||c.x).map(pcardHTML).join('');
+ const sheet=t>=86.6&&t<98.4;$('pshade').style.display=$('psheet').style.display=sheet?'block':'none';
+ if(sheet){$('ptitle').textContent='Transfer pickup · Hazel Brooks';$('psub').textContent='Same-day transfer · Cardio · ER · Syncope, arrhythmia';$('presp').innerHTML=ents(t>=95?[HAZ]:[]);
+  const y=t>=92.2;$('pyes').className='btn'+(y?' yes':'');$('pno').className='btn'+(y?'':' no');}
+ $('ptoast').style.display=(t>=95&&t<98.4)?'flex':'none';
+ let pm='';for(const c of pcaps)if(t>=c[0]&&t<c[1])pm=c[2];$('sm').innerHTML=pm;
+ setCaption(t,caps,T.d1);
+ let hb=null;
+ if(t>=5.5&&t<10.6)hb=unionBox(['r1','r4']);
+ else if(t>=19.5&&t<25.6)hb=unionBox(['svc_r1','svc_r4'],10);
+ else if(t>=31.4&&t<35.6&&lunaOpen){const a=rect('dresp');hb=[a.left-8,a.top-6,a.width+16,120];}
+ setHL(t<T.d1?hb:null,t);
+ const W=[[5,[1500,620],0],[11.6,'cExp',0],[12.5,'cExp',1],[13.4,'cWait',0],[14,'cWait',1],[15,'cSeen',0],[15.5,'cSeen',1],[18,[1300,600],0],
+  [26.5,[1300,420],0],[28.3,'svc_r2',0],[28.6,'svc_r2',1],[33,[1460,300],0],[37.6,'dsvcB',0],[38.2,'dsvcB',1],[39.6,'dyes',0],[40.2,'dyes',1],[41.6,'dta',0],[42.2,'dta',1],
+  [49.4,'dsave',0],[50,'dsave',1],[52.6,'dclose',0],[53.4,'dclose',1],[56,'svc_r2',0,30,20],[59,'svc_r1',0,0,30],[60,'svc_r1',0],[60.3,'svc_r1',1],[61.6,'dyes',0],[62.2,'dyes',1],[63.4,'dsave',0],[64,'dsave',1],[65.2,'dclose',0],[65.9,'dclose',1],[67.5,'svc_r1',0,40,30],[70.9,[1700,800],0]];
+ const P=[[76,[450,700],0],[77.4,'pc_Xfers',0],[78,'pc_Xfers',1],[84,[450,700],0],[85.8,'pcHaz',0],[86.3,'pcHaz',1],[91.6,'pyes',0],[92.2,'pyes',1],[93.8,'psave',0],[94.4,'psave',1],[97.2,'pclose',0],[97.8,'pclose',1],[99.4,'pcHaz',0]];
+ const desk=t>=T.d0+.5&&t<T.d1, ph=t>=T.p0+.5&&t<T.p1;
+ pointer(t,desk?W:ph?P:null,desk?'desk':'phone');
+}
+window.render=render;window.TOTAL=T.end;
+</script>
+<script>const CH=['Find transfer cases','Respond on the computer','On your phone','Good to know'];
+const S=[
+ [0,'Transfer cases',8,'desk',['r1','r4'],'<p>Transfer cases are the <b>pink</b> (admitted) and <b>blue</b> (same-day transfer) rows.</p><p>The <b>Svc</b> column shows the receiving service, and <b>Loc</b> shows where the patient is now. Faded rows have already left the ER.</p>'],
+ [0,'Show only transfers',17,'desk',['cExp','cSeen'],'<p>To see only transfers, turn off the <b>Expected</b>, <b>Waiting</b> and <b>Seen</b> buttons. Blue with a ✓ is on; click a button to turn it off.</p>'],
+ [0,'What the Svc marks mean',22,'desk',['svc_r1','svc_r4'],'<p>The Svc cell shows each service\'s answer:</p><ul><li><b>Plain</b> (for example <b>Cardio</b>): no response yet</li><li><b>?</b> on orange: comments or questions, not taking the case yet</li><li><b>✓</b> on green: taking the transfer</li></ul><p>A case going to two services shows both, for example <b>Med ? vs StSx</b>.</p>'],
+ [1,'Open the pickup notes',27,'desk',['svc_r2'],'<p>Click the <b>Svc</b> cell to open the pickup notes for that case.</p><p>Here, Luna Marsh is an admitted case that Medicine and Soft Tissue Surgery are discussing.</p>'],
+ [1,'Read the responses',33,'desk',['dresp'],'<p>The <b>Responses</b> section shows what each service has said so far, with the name and time of each entry.</p><p>Medicine is asking Surgery what they think.</p>',1450],
+ [1,'Choose your service',39,'desk',['dsvcA','dsvcB'],'<p>When a case lists two services, pick <b>your service</b> under <b>Your response for</b>. Here, Surgery selects <b>StSx</b>.</p>',1450],
+ [1,'Yes or Not yet',41,'desk',['dyes','dno'],'<p>Click <b>Yes, we\'ll take this transfer</b> only when your service is ready to take the case.</p><p>Leave it on <b>Not yet</b> if you just want to comment or ask a question.</p>',1450],
+ [1,'Add a comment',49,'desk',['dta'],'<p>Type a reply or question in the comment box. A comment is optional when you\'re clicking Yes.</p>',1450],
+ [1,'Save',49.8,'desk',['dsave'],'<p>Click <b>Save</b>. Every save is stamped with your name and the time; nothing earlier is overwritten.</p>',1450],
+ [1,'Your response is added',51.6,'desk',['dresp'],'<p>Your response appears in the list under the earlier ones, and a confirmation shows at the top of the dialog.</p>',1450],
+ [1,'Back on the board',57,'desk',['svc_r2'],'<p>Close the notes. The Svc cell now shows <b>StSx ✓</b> and has turned green.</p>'],
+ [1,'No questions? Just say Yes',63,'desk',['dyes'],'<p>If there\'s nothing to discuss, open the notes, select <b>Yes, we\'ll take this transfer</b>, leave the comment box empty and click <b>Save</b>.</p><p>Here, CC takes Biscuit Okafor.</p>',1450],
+ [1,'Done',68,'desk',['svc_r1'],'<p>The cell changes to <b>CC ✓</b> in green, so the ER team can see the case has been picked up.</p>'],
+ [2,'Xfers filter',80,'phone',['pc_Xfers'],'<p>On your phone, open the same ER Board link and tap <b>Xfers</b> to see only transfer cases.</p>'],
+ [2,'Tap the service',84,'phone',['pcHaz'],'<p>Each card shows the service with its mark on the right. <b>Tap the service</b> to open the pickup notes.</p>'],
+ [2,'Respond',93,'phone',['pyes'],'<p>The same choices as on the computer. No questions? Tap <b>Yes, we\'ll take this transfer</b> and <b>Save</b>. A comment is optional.</p>'],
+ [2,'Done',99,'phone',['pcHaz'],'<p>Close the sheet. The card now shows <b>Cardio ✓</b> in green.</p>'],
+ [3,'Good to know',70,'desk',[],'<ul><li>Click <b>Yes</b> only when your service is ready to take the case. Use comments for questions until then.</li><li>Each service on a "vs" case answers separately.</li><li>Every save is stamped with your name and the time; nothing is overwritten.</li><li>Problems or ideas? Click <b>Feedback</b> in the red bar.</li></ul>'],
+];
+const HS=[];
+let mode='tour',cur=0,pop=null;
+const vp=$('vp'),stage=$('stage');
+const AR=0.5; // viewport height / width
+function vpSize(){const cs=getComputedStyle(vp.parentElement);const maxW=Math.min(vp.parentElement.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),1460);const maxH=window.innerHeight-(mode=='tour'?250:120);let w=maxW,h=w*AR;if(h>maxH&&maxH>300){h=maxH;w=h/AR;}vp.style.width=w+'px';vp.style.height=h+'px';return [w,h];}
+function sbox(ids){const sr=stage.getBoundingClientRect(),k=sr.width/1920;let L=1e9,T=1e9,R=-1e9,B=-1e9;
+ for(const id of ids){const e=document.getElementById(id);if(!e)continue;const r=e.getBoundingClientRect();if(r.height<2)continue;
+  L=Math.min(L,(r.left-sr.left)/k);T=Math.min(T,(r.top-sr.top)/k);R=Math.max(R,(r.right-sr.left)/k);B=Math.max(B,(r.bottom-sr.top)/k);}
+ return L>R?null:[L,T,R-L,B-T];}
+function draw(t,view){
+ render(t);
+ for(const id of ['title1','title2','title3'])$(id).style.opacity=0;
+ $('desk').style.opacity=view=='desk'?1:0;$('phone').style.opacity=view=='phone'?1:0;
+ for(const id of ['capw','cur','rip','tap'])$(id).style.display='none';
+ $('stage').style.background=view=='phone'?'#1d1d1f':'#F7F7F7';
+}
+function frame(box,view,mw){ // fit region into viewport
+ const [W,H]=vpSize();let x,y,w;
+ const full=view=='desk'?[0,0,1920,930]:[190,26,520,1028];
+ if(!box){box=full;}
+ const pad=view=='desk'?140:60;const minW=mw||(view=='desk'?1150:1300);
+ if(box===full){w=Math.max(full[2],full[3]/AR);}else{w=Math.max(minW,box[2]+2*pad,(box[3]+2*pad)/AR);}
+ w=Math.min(w,view=='desk'?1920:1920);const h=w*AR;
+ x=box[0]+box[2]/2-w/2;y=box[1]+box[3]/2-h/2;
+ if(view=='desk'){x=Math.max(0,Math.min(x,1920-w));y=Math.max(0,Math.min(y,Math.max(0,960-h)));}
+ else{x=Math.max(-700,Math.min(x,1920-w));y=Math.max(0,Math.min(y,1080-h));}
+ if(box===full){x=full[0]+full[2]/2-w/2;y=view=='desk'?0:full[1]+full[3]/2-h/2;}
+ const s=W/w;stage.style.transform=`scale(${s}) translate(${-x}px,${-y}px)`;return [s,x,y];
+}
+function hl(box){const h=$('hl');if(!box){h.style.display='none';return;}const p=8;Object.assign(h.style,{display:'block',opacity:1,left:box[0]-p+'px',top:box[1]-p+'px',width:box[2]+2*p+'px',height:box[3]+2*p+'px'});}
+function showStep(i){
+ cur=Math.max(0,Math.min(S.length-1,i));const s=S[cur];
+ draw(s[2],s[3]);
+ // measure with identity transform
+ const old=stage.style.transform;stage.style.transition='none';stage.style.transform='none';const box=s[4].length?sbox(s[4]):null;stage.style.transform=old;stage.offsetWidth;stage.style.transition='';
+ hl(box);frame(box,s[3],s[6]);
+ $('gCh').textContent=CH[s[0]];$('gT').textContent=s[1];$('gX').innerHTML=s[5];
+ $('gCnt').textContent=`Step ${cur+1} of ${S.length}`;$('bBack').disabled=cur==0;$('bNext').textContent=cur==S.length-1?'Start over ↺':'Next ▶';
+ [...$('gDots').children].forEach((d,j)=>d.className=j==cur?'on':'');
+ document.querySelectorAll('.gd-card a').forEach(a=>a.className=+a.dataset.i==cur?'on':'');
+}
+function buildIdx(){
+ $('gDots').innerHTML=S.map((_,j)=>`<i title="${S[j][1]}" data-i="${j}"></i>`).join('');
+ $('idx').innerHTML=CH.map((c,ci)=>`<div class="gd-card"><h3 data-i="${S.findIndex(s=>s[0]==ci)}">${c}</h3>${S.map((s,j)=>s[0]==ci?`<a data-i="${j}">${s[1]}</a>`:'').join('')}</div>`).join('');
+ document.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{setMode('tour');showStep(+e.dataset.i);window.scrollTo({top:0,behavior:'smooth'});});
+}
+function closePop(){if(pop){pop.remove();pop=null;}document.querySelectorAll('.gd-hs').forEach(d=>d.classList.remove('on'));hl(null);}
+function explore(){
+ closePop();draw(8,'desk');hl(null);
+ stage.style.transition='none';stage.style.transform='none';
+ const sr=stage.getBoundingClientRect();
+ const pts=HS.map(h=>{let e;if(h[0].startsWith('col:'))e=document.querySelectorAll('.grid.th > div')[+h[0].slice(4)];else e=$(h[0]);
+  const r=e.getBoundingClientRect();const bx=[r.left-sr.left,r.top-sr.top,r.width,r.height];
+  let px,py;if(h[0].startsWith('col:')){const rg=document.createRange();rg.selectNodeContents(e);const tw=rg.getBoundingClientRect().width;if(tw>bx[2]-24){px=bx[0]+tw-4;py=bx[1]-6;}else{px=bx[0]+tw+16;py=bx[1]+bx[3]/2;}}
+  else if(/^r\d/.test(h[0])){px=bx[0]+bx[2]-60;py=bx[1]+bx[3]/2;}
+  else if(h[0]=='chief'){const rg=document.createRange();rg.selectNodeContents(e);px=bx[0]+rg.getBoundingClientRect().width+16;py=bx[1]+bx[3]/2;}
+  else {px=bx[0]+bx[2]-2;py=bx[1]+2;}
+  return {h,bx,px,py};});
+ const [s]=frame(null,'desk');stage.offsetWidth;stage.style.transition='';
+ const D=$('gdDots');D.innerHTML='';
+ pts.forEach((p,j)=>{const d=document.createElement('div');d.className='gd-hs';d.textContent='i';d.style.left=p.px*s+'px';d.style.top=p.py*s+'px';d.title=p.h[1];
+  d.onclick=ev=>{ev.stopPropagation();closePop();d.classList.add('on');
+   if(!p.h[0].startsWith('col:'))hl(p.bx);else{const rows=document.querySelector('#tbl').getBoundingClientRect();hl([p.bx[0],p.bx[1],p.bx[2],Math.min(rows.height,900)]);}
+   pop=document.createElement('div');pop.className='gd-pop';
+   pop.innerHTML=`<button class="x" aria-label="Close">×</button><h4>${p.h[1]}</h4><p>${p.h[2]}</p>${p.h[3]!=null?`<span class="go">Show me in the tour ▶</span>`:''}`;
+   D.appendChild(pop);const W=vp.clientWidth,H=vp.clientHeight;let L=p.px*s+16,T=p.py*s+16;if(L+340>W)L=p.px*s-346;if(T+pop.offsetHeight>H-8)T=Math.max(8,p.py*s-pop.offsetHeight-16);pop.style.left=L+'px';pop.style.top=T+'px';
+   pop.querySelector('.x').onclick=e=>{e.stopPropagation();closePop();};
+   const g=pop.querySelector('.go');if(g)g.onclick=()=>{setMode('tour');showStep(p.h[3]);};};
+  D.appendChild(d);});
+}
+function setMode(m){mode=m;$('mTour').className=m=='tour'?'on':'';$('mExp').className=m=='explore'?'on':'';
+ $('panel').style.display=m=='tour'?'flex':'none';$('gdHint').style.display=m=='explore'?'block':'none';
+ if(m=='explore')explore();else{$('gdDots').innerHTML='';pop=null;showStep(cur);}}
+$('bBack').onclick=()=>showStep(cur-1);
+$('bNext').onclick=()=>showStep(cur==S.length-1?0:cur+1);
+$('mTour').onclick=()=>setMode('tour');$('mExp').onclick=()=>setMode('explore');
+vp.onclick=()=>{if(mode=='explore')closePop();};
+document.addEventListener('keydown',e=>{if(mode!='tour')return;if(e.key=='ArrowRight')showStep(cur+1);if(e.key=='ArrowLeft')showStep(cur-1);});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>mode=='tour'?showStep(cur):explore(),150);});
+buildIdx();showStep(0);
+</script>
+</body></html>
