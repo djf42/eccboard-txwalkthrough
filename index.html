@@ -124,6 +124,11 @@ body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI",
 .side{position:absolute;left:800px;top:0;bottom:0;right:90px;display:flex;flex-direction:column;justify-content:center;color:#fff}
 .side .k{font-size:26px;color:#FFB3B3;font-weight:800;letter-spacing:1px;margin-bottom:18px}
 .side .m{font-size:44px;font-weight:700;line-height:1.3}.side .m b{color:#FFD27A}
+.zq{background:#EADEFC!important;color:#5C2D91!important;border-color:#5C2D91!important}
+.ent.z{background:#EADEFC}.ent.z .s{color:#5C2D91}
+.zcap{font-size:16px;font-weight:700;margin-top:12px;color:#444}
+.dlg .resp{height:262px}
+.psheet .zcap{font-size:12px;margin-top:8px}
 
 html,body{width:auto;height:auto;overflow:auto;background:#F3F2F1;margin:0}
 body{font-family:"Segoe UI",-apple-system,Inter,Arial,sans-serif;color:#242424}
@@ -196,7 +201,7 @@ function deskHTML(cfg){
   <div class="barr"><span class="up">Updated ${cfg.updated}</span><div class="ob" id="obHist">History</div><div class="ob" id="obWall">Wall view</div><div class="ob">Feedback</div></div></div>
  <div class="hdr"><div class="ttl"><h2>ER Today</h2><div class="d">${cfg.date}</div><b id="chief">Chief: ${cfg.chief}</b></div>${cfg.tiles.map(tileHTML).join('')}</div>
  <div class="flt"><span class="lab">Show:</span>${cfg.chips.map(c=>`<div class="chip${c.sp?' sp':''}" id="${c.id}"></div>`).join('')}<span class="showing" id="showing"></span></div>
- <div class="tbl" id="tbl"><div class="grid th"><div>Patient</div><div>MRN</div><div>Signalment</div><div>Arrived / ETA</div><div>Dr in room</div><div>Complaint</div><div>Clinician</div><div>Student</div><div>ERT/ESA</div><div>Status / To do</div><div>Vitals / Notes</div><div>Svc</div><div>Loc</div><div>Actions</div></div><div id="rows">${cfg.rows.map(rowHTML).join('')}</div></div>`;
+ <div class="tbl" id="tbl"><div class="grid th"><div>Patient</div><div>Pt ID</div><div>Signalment</div><div>Arrived / ETA</div><div>Dr in room</div><div>Complaint</div><div>Clinician</div><div>Student</div><div>ERT/ESA</div><div>Status / To do</div><div>Vitals / Notes</div><div>Svc</div><div>Loc</div><div>Actions</div></div><div id="rows">${cfg.rows.map(rowHTML).join('')}</div></div>`;
 }
 function acuH(v,pos){return v?`<span class="acu${pos=='b'?' b':''}" style="background:${ACU[v]}">${v}</span>`:'';}
 function rowHTML(r){
@@ -259,6 +264,7 @@ const rows=[
  {id:'r1',kind:'adm',left:1,name:'Biscuit Okafor',mrn:'418210',sig:'6yo MN Lab',arr:'9:40 PM',dr:'9:58 PM',cc:'Collapse, pale MM',clin:'Chen',stu:'---',ert:'Alisha',st:'Admitted',svc:'CC',loc:'ICU<br>Left 10:55 PM'},
  {id:'r2',kind:'adm',name:'Luna Marsh',mrn:'417655',sig:'9yo FS DSH',arr:'11:05 PM',dr:'11:20 PM',cc:'Linear foreign body, vomiting',clin:'Okoye',stu:'Lauren',ert:'Alisha',st:'Admitted',vit:'Stable overnight',svc:'',loc:'ER',acu:'STABLE',acuPos:'b'},
  {id:'r3',kind:'adm',left:1,name:'Tucker Vale',mrn:'409982',sig:'11yo MN Beagle',arr:'1:20 AM',dr:'1:35 AM',cc:'Cluster seizures',clin:'Chen',stu:'---',ert:'Brennen',st:'Admitted',svc:'',loc:'ICU<br>Left 3:10 AM'},
+ {id:'r9',kind:'adm',name:'Juniper Hale',mrn:'421077',sig:'10yo FS Golden',arr:'2:15 AM',dr:'2:30 AM',cc:'Splenic mass, hemoabdomen',clin:'Chen',stu:'---',ert:'Brennen',st:'Admitted',vit:'PCV 24, stable',svc:'Onco',loc:'ER',acu:'STABLE',acuPos:'b'},
  {id:'r4',kind:'sd',name:'Hazel Brooks',mrn:'420377',sig:'5yo FS Boxer',arr:'5:45 AM',dr:'6:02 AM',cc:'Syncope, arrhythmia',clin:'Okoye',stu:'---',ert:'Julia',st:'Same-day transfer',vit:'VPCs on ECG',svc:'Cardio',loc:'ER',acu:'STABLE',acuPos:'b'},
  {id:'r5',kind:'seen',name:'Moose Harlan',mrn:'421002',sig:'3yo MI GSD',arr:'5:58 AM',dr:'6:10 AM',cc:'Laceration L forelimb',clin:'Fletcher',stu:'Lauren',ert:'Brennen',st:'Seen',vit:'HR 110, MM pink',acu:'STABLE'},
  {id:'r6',kind:'wait',name:'Rosie Delgado',tags:[['WALK-IN','w']],mrn:'395511',sig:'12yo FS Mix',arr:'6:31 AM',wt:'33 min',cc:'Not eating, lethargic',ert:'Julia',st:'Waiting',vit:'T 103.4',acu:'STABLE'},
@@ -275,11 +281,11 @@ $('desk').innerHTML=deskHTML(cfg)+`<div id="dshade" class="shade" style="display
     <h3 id="dtitle"></h3><div class="sub" id="dsub"></div><div class="cap2">Responses</div><div class="resp" id="dresp"></div>
     <div class="cap2">Your response for</div><div class="two"><div class="btn" id="dsvcA"></div><div class="btn" id="dsvcB"></div></div>
     <div class="two"><div class="btn" id="dyes">Yes, we'll take this transfer</div><div class="btn" id="dno">Not yet</div></div>
-    <div class="ta" id="dta"></div><div class="foot"><div class="btn" id="dclose">Close</div><div class="btn p" id="dsave">Save</div></div></div>`;
+    <div class="ta" id="dta"></div><div class="two"><div class="btn" id="dqRad"></div><div class="btn" id="dqER"></div></div><div class="foot"><div class="btn" id="dclose">Close</div><div class="btn p" id="dsave">Save</div></div></div>`;
 $('phone').innerHTML=phoneHTML({updated:'7:12 AM',chief:'Fletcher',cases:3,ptiles:[{cap:'Referrals',v:'Accepting',bc:'#3E8E3E',bg:'#E3F4DF',c:'#1E6B1E'},{cap:'ICU',rng:'2–3',v:'Open',bc:'#3E8E3E',bg:'#E3F4DF',c:'#1E6B1E'},{cap:'INC',rng:'1',v:'Limited',bc:'#BF9000',bg:'#FCF3CF',c:'#7A5A00'},{cap:'Coord',v:'Rivera',bc:'#ccc',bg:'#fff'}],
  extra:`<div id="pshade" class="shade" style="display:none"></div><div id="psheet" class="psheet" style="display:none"><h5 id="ptitle"></h5><div class="sub" id="psub"></div>
   <div class="cap2">Responses</div><div class="resp" id="presp"></div><div class="cap2">Your response for</div><div class="two"><div class="btn sel">Cardio</div></div>
-  <div class="two"><div class="btn" id="pyes">Yes, we'll take this transfer</div><div class="btn" id="pno">Not yet</div></div><div class="ta ph" id="pta">Add a comment or question (optional)</div>
+  <div class="two"><div class="btn" id="pyes">Yes, we'll take this transfer</div><div class="btn" id="pno">Not yet</div></div><div class="ta ph" id="pta">Add a comment or question (optional)</div><div class="zcap">Questions for the 8 AM Zoom</div><div class="two"><div class="btn" id="pqRad">☐ Radiology</div><div class="btn" id="pqER">☐ ER</div></div>
   <div class="foot"><div class="btn" id="pclose">Close</div><div class="btn p" id="psave">Save</div></div></div><div id="ptoast" class="ptoast" style="display:none">Pickup response saved</div>`});
 const T={t1:4,d0:4,d1:71,t2:71,p0:75,p1:104,end:111};
 const caps=[
@@ -296,14 +302,17 @@ const pcaps=[[75,83,'Open the ER Board on your phone and tap <b>Xfers</b> to see
 const LUNA_MED={s:'Med   ·   Not taking yet / questions',t:"Patel 12/8 6:52 am: We're worried that some of the foreign material has moved into the duodenum on the recheck rads this morning. StSx, what do you think?",c:'q'};
 const LUNA_ST={s:'StSx   ·   ✓ Taking the transfer',t:"Kim 12/8 7:05 am: taking the transfer\nKim 12/8 7:05 am: We agree. Looks like this probably needs an explore. We'll pick it up.",c:'y'};
 const BIS_CC={s:'CC   ·   ✓ Taking the transfer',t:'Lee 12/8 7:08 am: taking the transfer',c:'y'};
+const JUN={s:'Onco   ·   ✓ Taking the transfer   ·   Zoom: questions for Radiology',t:'Diaz 12/8 7:20 am: taking the transfer\nDiaz 12/8 7:20 am: questions for Radiology (8 AM Zoom)\nDiaz 12/8 7:20 am: Want to confirm no mets on the chest rads before we schedule surgery.',c:'z'};
 const HAZ={s:'Cardio   ·   ✓ Taking the transfer',t:'Nguyen 12/8 7:14 am: taking the transfer',c:'y'};
 function ents(l){return l.length?l.map(e=>`<div class="ent ${e.c}"><div class="s">${e.s}</div><div class="t">${e.t}</div></div>`).join(''):'<div class="none">No responses yet.</div>';}
-const G='background:#DFF6DD;color:#0E5C0E;font-weight:700',O='background:#FFE4C4;color:#8A4B00;font-weight:700';
+const Z='background:#EADEFC;color:#5C2D91;font-weight:700',G='background:#DFF6DD;color:#0E5C0E;font-weight:700',O='background:#FFE4C4;color:#8A4B00;font-weight:700';
 function svcCell(id,t){
  if(id=='r1'){const d=t>=64.4;return [d?'CC ✓':'CC',d?G:''];}
  if(id=='r2'){const d=t>=50.4;return [d?'Med ? vs StSx ✓':'Med ? vs StSx',d?G:O];}
  if(id=='r3')return ['Neuro ✓',G];
- if(id=='r4')return ['Cardio',''];return ['',''];
+ if(id=='r4')return ['Cardio',''];
+ if(id=='r9'){const d=t>=209.4;return [d?'Onco ✓<br>?Rad':'Onco',d?Z:''];}
+ return ['',''];
 }
 function render(t){
  const L=(id,a,b,f=.5)=>{$(id).style.opacity=Math.min(clamp((t-(a-f))/f),clamp((b+f-t)/f));};
@@ -314,12 +323,14 @@ function render(t){
  for(const r of rows){let h=58;if(off[r.kind]!==undefined)h=58*(1-ease((t-off[r.kind])/.35));
   const el=$(r.id);el.style.height=h+'px';el.style.borderBottomWidth=h<1?'0':'1px';if(h>29)shown++;
   const b=document.getElementById('xb_'+r.id);if(b)b.style.height=(4*h/58)+'px';
-  const s=svcCell(r.id,t),sv=$('svc_'+r.id);sv.textContent=s[0];sv.style.cssText=s[1];}
+  const s=svcCell(r.id,t),sv=$('svc_'+r.id);sv.innerHTML=s[0];sv.style.cssText=s[1];}
  const chip=(id,label,n,o)=>{$(id).className='chip'+(o?' on':'')+(id=='cTx'||id=='cComp'?' sp':'');$(id).textContent=(o?'✓ ':'')+label+(n===''?'':' '+n);};
  chip('cExp','Expected',1,t<12.5);chip('cWait','Waiting',2,t<14);chip('cSeen','Seen',1,t<15.5);chip('cAdm','Transfer',3,true);chip('cSd','Same day xfer',1,true);chip('cClosed','Closed',6,false);chip('cTx','Tx pending',0,false);chip('cHide','Hide left ER',2,false);chip('cComp','Compact rows','',false);
  $('showing').textContent='Showing '+(shown+0)+' of 14';
- const lunaOpen=t>=29&&t<54, bisOpen=t>=60.6&&t<66.4;
- $('dshade').style.display=$('ddlg').style.display=(lunaOpen||bisOpen)?'block':'none';
+ const lunaOpen=t>=29&&t<54, bisOpen=t>=60.6&&t<66.4, junOpen=t>=200&&t<210.6;
+ const zq=(id,on,l)=>{$(id).className='btn'+(on?' zq':'');$(id).textContent=(on?'☑ ':'☐ ')+l;};
+ zq('dqRad',false,'Questions for Radiology (8 AM Zoom)');zq('dqER',false,'Questions for ER (8 AM Zoom)');
+ $('dshade').style.display=$('ddlg').style.display=(lunaOpen||bisOpen||junOpen)?'block':'none';
  if(lunaOpen){$('dtitle').textContent='Transfer pickup · Luna Marsh';$('dsub').textContent='Admitted · Med vs StSx · ER · Linear foreign body, vomiting';
   $('dresp').innerHTML=ents(t>=50.4?[LUNA_MED,LUNA_ST]:[LUNA_MED]);$('dsvcA').textContent='Med';$('dsvcB').textContent='StSx';$('dsvcB').style.visibility='visible';
   const st=t>=38.2;$('dsvcA').className='btn'+(st?'':' sel');$('dsvcB').className='btn'+(st?' sel':'');
@@ -331,18 +342,25 @@ function render(t){
   $('dresp').innerHTML=ents(t>=64.4?[BIS_CC]:[]);$('dsvcA').textContent='CC';$('dsvcA').className='btn sel';$('dsvcB').style.visibility='hidden';
   const y=t>=62.2;$('dyes').className='btn'+(y?' yes':'');$('dno').className='btn'+(y?'':' no');
   $('dta').textContent='Add a comment or question (optional)';$('dta').className='ta ph';$('dtoast').style.display=(t>=64.4&&t<66.4)?'flex':'none';}
+ if(junOpen){$('dtitle').textContent='Transfer pickup · Juniper Hale';$('dsub').textContent='Admitted · Onco · ER · Splenic mass, hemoabdomen';
+  $('dresp').innerHTML=ents(t>=207.4?[JUN]:[]);$('dsvcA').textContent='Onco';$('dsvcA').className='btn sel';$('dsvcB').style.visibility='hidden';
+  const y=t>=201.5;$('dyes').className='btn'+(y?' yes':'');$('dno').className='btn'+(y?'':' no');
+  const cm='Want to confirm no mets on the chest rads before we schedule surgery.';const tx=t>=207.4?'':typed(cm,202.5,204.5,t);
+  $('dta').textContent=tx||'Add a comment or question (optional)';$('dta').className='ta'+(tx?'':' ph');
+  zq('dqRad',t>=205&&t<207.4,'Questions for Radiology (8 AM Zoom)');$('dtoast').style.display=(t>=207.4&&t<210.6)?'flex':'none';}
  // phone
  const xf=t>=78;
  for(const x of ['Active','Waiting','Seen','Expected','Xfers'])$('pc_'+x).className='pchip'+((xf?x=='Xfers':x=='Active')?' on':'');
  const hazS=t>=95?['Cardio ✓','color:#0E5C0E;font-weight:800']:['Cardio',''];
  const pc=[
-  {name:'Hazel Brooks',dot:ACU.STABLE,bg:'#D3E4F5',stripe:'#5A91D2',r1:'Day of xfer',l2:'5yo FS Boxer · Syncope, arrhythmia',r2:hazS[0],svcStyle:hazS[1],svcId:'pcHaz',l3:'MRN 420377 · Dr 6:02 AM · Okoye · Julia',r3:'ER',x:1},
-  {name:'Biscuit Okafor',bg:'#FCEEEE',stripe:'#D16969',r1:'Left 10:55 PM',l2:'6yo MN Lab · Collapse, pale MM',r2:'CC ✓',svcStyle:'color:#0E5C0E;font-weight:800',l3:'MRN 418210 · Dr 9:58 PM · Chen · Alisha',r3:'ICU',x:1},
-  {name:'Luna Marsh',dot:ACU.STABLE,bg:'#F7D3D3',stripe:'#D16969',r1:'Admitted',l2:'9yo FS DSH · Linear foreign body',r2:'Med ? vs StSx ✓',svcStyle:'color:#0E5C0E;font-weight:800',l3:'MRN 417655 · Dr 11:20 PM · Okoye · Alisha',r3:'ER',x:1},
-  {name:'Tucker Vale',bg:'#FCEEEE',stripe:'#D16969',r1:'Left 3:10 AM',l2:'11yo MN Beagle · Cluster seizures',r2:'Neuro ✓',svcStyle:'color:#0E5C0E;font-weight:800',l3:'MRN 409982 · Dr 1:35 AM · Chen · Brennen',r3:'ICU',x:1},
-  {name:'Moose Harlan',dot:ACU.STABLE,bg:'#fff',stripe:'#C8C8C8',r1:'Seen',l2:'3yo MI GSD · Laceration L forelimb',l3:'MRN 421002 · Dr 6:10 AM · Fletcher · Brennen',x:0},
-  {name:'Rosie Delgado',dot:ACU.STABLE,tags:[['WALK-IN','#0F6CBD']],bg:'#FFF1AD',stripe:'#D6B200',r1:'Waiting 41 min',l2:'12yo FS Mix · Not eating, lethargic',l3:'MRN 395511 · Arr 6:31 AM · Julia',x:0},
-  {name:'Ziggy Moreno',dot:ACU.TRIAGE,bg:'#FFF1AD',stripe:'#D6B200',r1:'Waiting 20 min',l2:'4mo MI DSH · Sneezing, eye discharge',l3:'MRN 421140 · Arr 6:52 AM',x:0}];
+  {name:'Hazel Brooks',dot:ACU.STABLE,bg:'#D3E4F5',stripe:'#5A91D2',r1:'Day of xfer',l2:'Syncope, arrhythmia · 5yo FS Boxer',r2:hazS[0],svcStyle:hazS[1],svcId:'pcHaz',l3:'Pt ID 420377 · Dr 6:02 AM · Okoye · Julia',r3:'ER',x:1},
+  {name:'Biscuit Okafor',bg:'#FCEEEE',stripe:'#D16969',r1:'Left 10:55 PM',l2:'Collapse, pale MM · 6yo MN Lab',r2:'CC ✓',svcStyle:'color:#0E5C0E;font-weight:800',l3:'Pt ID 418210 · Dr 9:58 PM · Chen · Alisha',r3:'ICU',x:1},
+  {name:'Luna Marsh',dot:ACU.STABLE,bg:'#F7D3D3',stripe:'#D16969',r1:'Admitted',l2:'Linear foreign body · 9yo FS DSH',r2:'Med ? vs StSx ✓',svcStyle:'color:#0E5C0E;font-weight:800',l3:'Pt ID 417655 · Dr 11:20 PM · Okoye · Alisha',r3:'ER',x:1},
+  {name:'Juniper Hale',dot:ACU.STABLE,bg:'#F7D3D3',stripe:'#D16969',r1:'Admitted',l2:'Splenic mass, hemoabdomen · 10yo FS Golden',r2:'Onco',l3:'Pt ID 421077 · Dr 2:30 AM · Chen · Brennen',r3:'ER',x:1},
+  {name:'Tucker Vale',bg:'#FCEEEE',stripe:'#D16969',r1:'Left 3:10 AM',l2:'Cluster seizures · 11yo MN Beagle',r2:'Neuro ✓',svcStyle:'color:#0E5C0E;font-weight:800',l3:'Pt ID 409982 · Dr 1:35 AM · Chen · Brennen',r3:'ICU',x:1},
+  {name:'Moose Harlan',dot:ACU.STABLE,bg:'#fff',stripe:'#C8C8C8',r1:'Seen',l2:'Laceration L forelimb · 3yo MI GSD',l3:'Pt ID 421002 · Dr 6:10 AM · Fletcher · Brennen',x:0},
+  {name:'Rosie Delgado',dot:ACU.STABLE,tags:[['WALK-IN','#0F6CBD']],bg:'#FFF1AD',stripe:'#D6B200',r1:'Waiting 41 min',l2:'Not eating, lethargic · 12yo FS Mix',l3:'Pt ID 395511 · Arr 6:31 AM · Julia',x:0},
+  {name:'Ziggy Moreno',dot:ACU.TRIAGE,bg:'#FFF1AD',stripe:'#D6B200',r1:'Waiting 20 min',l2:'Sneezing, eye discharge · 4mo MI DSH',l3:'Pt ID 421140 · Arr 6:52 AM',x:0}];
  $('plist').innerHTML=pc.filter(c=>!xf||c.x).map(pcardHTML).join('');
  const sheet=t>=86.6&&t<98.4;$('pshade').style.display=$('psheet').style.display=sheet?'block':'none';
  if(sheet){$('ptitle').textContent='Transfer pickup · Hazel Brooks';$('psub').textContent='Same-day transfer · Cardio · ER · Syncope, arrhythmia';$('presp').innerHTML=ents(t>=95?[HAZ]:[]);
@@ -368,7 +386,7 @@ window.render=render;window.TOTAL=T.end;
 const S=[
  [0,'Transfer cases',8,'desk',['r1','r4'],'<p>Transfer cases are the <b>pink</b> (admitted) and <b>blue</b> (same-day transfer) rows.</p><p>The <b>Svc</b> column shows the receiving service, and <b>Loc</b> shows where the patient is now. Faded rows have already left the ER.</p>'],
  [0,'Show only transfers',17,'desk',['cExp','cSeen'],'<p>To see only transfers, turn off the <b>Expected</b>, <b>Waiting</b> and <b>Seen</b> buttons. Blue with a ✓ is on; click a button to turn it off.</p>'],
- [0,'What the Svc marks mean',22,'desk',['svc_r1','svc_r4'],'<p>The Svc cell shows each service\'s answer:</p><ul><li><b>Plain</b> (for example <b>Cardio</b>): no response yet</li><li><b>?</b> on orange: comments or questions, not taking the case yet</li><li><b>✓</b> on green: taking the transfer</li></ul><p>A case going to two services shows both, for example <b>Med ? vs StSx</b>.</p>'],
+ [0,'What the Svc marks mean',22,'desk',['svc_r1','svc_r4'],'<p>The Svc cell shows each service\'s answer:</p><ul><li><b>Plain</b> (for example <b>Cardio</b>): no response yet</li><li><b>?</b> on orange: comments or questions, not taking the case yet</li><li><b>✓</b> on green: taking the transfer</li><li><b>Purple</b>: taking the transfer, but with questions for the 8 AM Zoom</li><li><b>?Rad</b> / <b>?ER</b> (second line): a service has questions for Radiology or the ER at the 8 AM Zoom</li></ul><p>A case going to two services shows both, for example <b>Med ? vs StSx</b>.</p>'],
  [1,'Open the pickup notes',27,'desk',['svc_r2'],'<p>Click the <b>Svc</b> cell to open the pickup notes for that case.</p><p>Here, Luna Marsh is an admitted case that Medicine and Soft Tissue Surgery are discussing.</p>'],
  [1,'Read the responses',33,'desk',['dresp'],'<p>The <b>Responses</b> section shows what each service has said so far, with the name and time of each entry.</p><p>Medicine is asking Surgery what they think.</p>',1450],
  [1,'Choose your service',39,'desk',['dsvcA','dsvcB'],'<p>When a case lists two services, pick <b>your service</b> under <b>Your response for</b>. Here, Surgery selects <b>StSx</b>.</p>',1450],
@@ -379,11 +397,16 @@ const S=[
  [1,'Back on the board',57,'desk',['svc_r2'],'<p>Close the notes. The Svc cell now shows <b>StSx ✓</b> and has turned green.</p>'],
  [1,'No questions? Just say Yes',63,'desk',['dyes'],'<p>If there\'s nothing to discuss, open the notes, select <b>Yes, we\'ll take this transfer</b>, leave the comment box empty and click <b>Save</b>.</p><p>Here, CC takes Biscuit Okafor.</p>',1450],
  [1,'Done',68,'desk',['svc_r1'],'<p>The cell changes to <b>CC ✓</b> in green, so the ER team can see the case has been picked up.</p>'],
+ [1,'Taking it, with questions',199.5,'desk',['svc_r9'],'<p>Sometimes you\'re taking a case but still want to ask Radiology or the ER about it.</p><p>Here, Oncology clicks <b>Onco</b> to open the notes for Juniper Hale.</p>'],
+ [1,'Questions for the 8 AM Zoom',205.5,'desk',['dqRad','dqER'],'<p>Click <b>Yes, we\'ll take this transfer</b>. Then, below the comment box, select <b>Questions for Radiology</b>, <b>Questions for ER</b>, or both. This asks for the case to be discussed at the <b>8 AM Zoom</b>.</p><p>Use the comment box to say what your question is.</p>',1450],
+ [1,'Save',207,'desk',['dsave'],'<p>Click <b>Save</b>. The request is logged with your name and the time, just like Yes / Not yet.</p>',1450],
+ [1,'Purple: questions for the Zoom',209,'desk',['dresp'],'<p>Your response shows in <b>purple</b>, with "Zoom: questions for Radiology".</p>',1450],
+ [1,'On the board',212,'desk',['svc_r9'],'<p>The Svc cell turns <b>purple</b> and shows <b>?Rad</b> (or <b>?ER</b>) underneath, so the ER team knows to bring this case up at the 8 AM Zoom.</p><p>Once your questions are answered, open the notes again, unselect the box and Save.</p>'],
  [2,'Xfers filter',80,'phone',['pc_Xfers'],'<p>On your phone, open the same ER Board link and tap <b>Xfers</b> to see only transfer cases.</p>'],
  [2,'Tap the service',84,'phone',['pcHaz'],'<p>Each card shows the service with its mark on the right. <b>Tap the service</b> to open the pickup notes.</p>'],
- [2,'Respond',93,'phone',['pyes'],'<p>The same choices as on the computer. No questions? Tap <b>Yes, we\'ll take this transfer</b> and <b>Save</b>. A comment is optional.</p>'],
+ [2,'Respond',93,'phone',['pyes','pqER'],'<p>The same choices as on the computer. No questions? Tap <b>Yes, we\'ll take this transfer</b> and <b>Save</b>. A comment is optional.</p><p>To ask about the case at the 8 AM Zoom, tap <b>Radiology</b> or <b>ER</b> under <b>Questions for the 8 AM Zoom</b>.</p>'],
  [2,'Done',99,'phone',['pcHaz'],'<p>Close the sheet. The card now shows <b>Cardio ✓</b> in green.</p>'],
- [3,'Good to know',70,'desk',[],'<ul><li>Click <b>Yes</b> only when your service is ready to take the case. Use comments for questions until then.</li><li>Each service on a "vs" case answers separately.</li><li>Every save is stamped with your name and the time; nothing is overwritten.</li><li>Problems or ideas? Click <b>Feedback</b> in the red bar.</li></ul>'],
+ [3,'Good to know',70,'desk',[],'<ul><li>Click <b>Yes</b> only when your service is ready to take the case. Use comments for questions until then.</li><li>Each service on a "vs" case answers separately.</li><li>Questions for Radiology or the ER are discussed at the <b>8 AM Zoom</b>. Unselect the box once they\'re answered.</li><li>Every save is stamped with your name and the time; nothing is overwritten.</li><li>Problems or ideas? Click <b>Feedback</b> in the red bar.</li></ul>'],
 ];
 const HS=[];
 let mode='tour',cur=0,pop=null;
